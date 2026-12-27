@@ -3,7 +3,8 @@ import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import BathroomLeadForm from "@/components/BathroomLeadForm";
 
 export const metadata: Metadata = {
-  title: "Luxury Bathroom Remodeling in Orange County | Ulloa Construction",
+  title: { absolute: "Luxury Bathroom Remodeling in Orange County | Ulloa Construction" },
+  alternates: {canonical: "/services/bathroom-remodeling"},
   description:
     "Transform your outdated bathroom into a beautiful luxury space. Free design consultation + free estimate. Financing available. Licensed. CSLB #1144906. Serving all of Orange County, CA.",
   robots: {

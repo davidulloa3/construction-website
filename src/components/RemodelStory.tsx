@@ -93,6 +93,7 @@ export default function RemodelStory() {
       className="track"
       ref={track}
       data-live={ready && !failed}
+      data-failed={failed}
     >
       <div className="panel">
         <div className="caption">
@@ -104,6 +105,7 @@ export default function RemodelStory() {
             <Image
               key={file}
               fill
+              fetchPriority="low"
               sizes="(max-width: 760px) 100vw, 88vw"
               src={"/story/" + file + ".webp"}
               alt={alt}

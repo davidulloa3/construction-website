@@ -23,8 +23,8 @@ export default function ProjectHero() {
         alt={views[index][1]}
         fill
         sizes="100vw"
-        preload={index === 0}
-        loading={index === 0 ? undefined : "eager"}
+        fetchPriority="high"
+        loading="eager"
       />
       <div className="headline">
         <p className="kicker">Residential construction &amp; remodeling</p>
@@ -37,7 +37,7 @@ export default function ProjectHero() {
           <a className="solid" href="#estimate">
             Plan a Consultation <span aria-hidden>↗</span>
           </a>
-          <Link className="line" href="/projects">
+          <Link prefetch={false} className="line" href="/projects">
             View Projects
           </Link>
         </div>

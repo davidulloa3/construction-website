@@ -36,7 +36,7 @@ export default function Navbar() {
         }
       }}
     >
-      <Link href="/" className="brand" onClick={close}>
+      <Link prefetch={false} href="/" className="brand" onClick={close}>
         <Image
           src="/story/roof.png"
           alt=""
@@ -65,11 +65,16 @@ export default function Navbar() {
           </summary>
           <div>
             {services.map(([label, path]) => (
-              <Link key={path} href={"/services/" + path} onClick={close}>
+              <Link
+                prefetch={false}
+                key={path}
+                href={"/services/" + path}
+                onClick={close}
+              >
                 {label}
               </Link>
             ))}
-            <Link href="/services" onClick={close}>
+            <Link prefetch={false} href="/services" onClick={close}>
               All services →
             </Link>
           </div>
@@ -81,12 +86,12 @@ export default function Navbar() {
           blog: "Journal",
           contact: "Contact",
         }).map(([path, label]) => (
-          <Link key={path} href={"/" + path} onClick={close}>
+          <Link prefetch={false} key={path} href={"/" + path} onClick={close}>
             {label}
           </Link>
         ))}
       </nav>
-      <Link className="solid" href="/contact" onClick={close}>
+      <Link prefetch={false} className="solid" href="/contact" onClick={close}>
         Free Estimate <span aria-hidden>↗</span>
       </Link>
     </header>

@@ -624,8 +624,6 @@ html {
   }
 }
 footer {
-  --color-amber-400: #d4b995;
-  --color-amber-500: #d4b995;
   background: #23241f;
 }
 footer a:hover {
@@ -667,5 +665,12 @@ footer a:hover {
   }
   .edge a {
     letter-spacing: 0.07em;
+  }
+}
+
+/* Reserve the scrolling space before hydration so distant images stay lazy. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .track[data-live="false"]:not([data-failed="true"]) {
+    min-height: 215svh;
   }
 }

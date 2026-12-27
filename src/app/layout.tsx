@@ -21,15 +21,16 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.ulloa-construction.com"),
   title: {
-    default: "Ulloa Construction | Anaheim & Orange County Remodeling Contractor",
+    default:
+      "Ulloa Construction | Anaheim & Orange County Remodeling Contractor",
     template: "%s | Ulloa Construction - Orange County Remodeling",
   },
   description:
     "Ulloa Construction. Professional remodeling contractor in Anaheim and Orange County, CA. Kitchens, bathrooms, interior remodeling, and room additions. CSLB Lic. #1144906. Call (714) 487-1860.",
   verification: {
-  google: "KM50ZedxSPc-CqOQn6FSSKes52HZGzhoGIYtkYdU1PA",
-},
-keywords: [
+    google: "KM50ZedxSPc-CqOQn6FSSKes52HZGzhoGIYtkYdU1PA",
+  },
+  keywords: [
     "construction",
     "contractor",
     "Anaheim",
@@ -50,7 +51,6 @@ keywords: [
     description:
       "Professional remodeling contractor in Orange County. Kitchens, bathrooms, interiors & additions. CSLB Lic. #1144906. Call (714) 487-1860.",
     images: [
-
       {
         url: "/images/gallery-2.jpg",
         width: 2048,
@@ -65,11 +65,18 @@ keywords: [
     description:
       "Professional remodeling contractor in Orange County. Kitchens, bathrooms, interiors & additions. CSLB Lic. #1144906.",
   },
-  robots: process.env.VERCEL_ENV==="preview"?{index:false,follow:false}:{
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
+  robots:
+    process.env.VERCEL_ENV === "preview"
+      ? { index: false, follow: false }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+          },
+        },
 };
 
 export default function RootLayout({
@@ -91,7 +98,10 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.png" type="image/png" />
         <link rel="apple-touch-icon" href="/favicon.png" />
         {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-4X4EL9NK05"></script>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-4X4EL9NK05"
+        ></script>
         <script
           dangerouslySetInnerHTML={{
             __html: `
