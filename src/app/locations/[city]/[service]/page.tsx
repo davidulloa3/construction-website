@@ -72,7 +72,7 @@ export default async function CityServicePage({ params }: Props) {
   };
 
   return (
-    <div style={{paddingTop:"var(--bar)"}}><Breadcrumbs trail={[["Service areas","/locations"],[cityName,"/locations/"+city],[template.name,"/locations/"+city+"/"+service]]}/>
+    <div className="design local"><Breadcrumbs trail={[["Service areas","/locations"],[cityName,"/locations/"+city],[template.name,"/locations/"+city+"/"+service]]}/>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -96,7 +96,7 @@ export default async function CityServicePage({ params }: Props) {
           fill sizes="100vw"
           src={template.heroImage}
           alt={service==="smart-home-upgrades"?"Home theater with projection screen":service==="kitchen-remodeling"?"Glass-front cabinetry beside the refrigerator":"Double vanity with vessel sinks"}
-          className="absolute inset-0 w-full h-full object-cover opacity-40"
+          className="absolute inset-0 w-full h-full object-cover"
           preload
         />
         <div className="absolute inset-0 hero-overlay" aria-hidden="true" />

@@ -1,4 +1,5 @@
 "use client";
+import { EstimateFields, submitEstimate } from "@/components/EstimateFields";
 
 import { useState } from "react";
 
@@ -36,33 +37,10 @@ export default function BathroomLeadForm() {
     e.preventDefault();
     setStatus("submitting");
 
-    const payload = new FormData();
-    // User-visible fields
-    payload.append("name", fields.name);
-    payload.append("phone", fields.phone);
-    payload.append("email", fields.email);
-    payload.append("city", fields.city);
-    payload.append("timeline", fields.timeline);
-    payload.append("budget", fields.budget);
-    payload.append("homeowner_status", fields.homeowner_status);
-    // Hidden tracking fields
-    payload.append("source", "Meta Ad");
-    payload.append("service", "Bathroom Remodeling");
-    payload.append("landing_page", "Bathroom Remodel Orange County");
-
+    const form = e.currentTarget;
     try {
-      const res = await fetch("https://ulloa-nurture-production.up.railway.app/webhook/formspree", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({
-    name:    fields.name,
-    phone:   fields.phone,
-    email:   fields.email,
-    service: "Bathroom Remodeling",
-    message: `City: ${fields.city} | Timeline: ${fields.timeline} | Budget: ${fields.budget} | Homeowner: ${fields.homeowner_status}`,
-  }),
-});
-      setStatus(res.ok ? "succeeded" : "error");
+      const stored = await submitEstimate(form, "Bathroom Remodeling", `City: ${fields.city} | Timeline: ${fields.timeline} | Budget: ${fields.budget} | Homeowner: ${fields.homeowner_status}`);
+      setStatus(stored ? "succeeded" : "idle");
     } catch {
       setStatus("error");
     }
@@ -98,7 +76,7 @@ export default function BathroomLeadForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form method="post" onSubmit={handleSubmit} className="space-y-4">
       {/* Full Name */}
       <div>
         <label htmlFor="bath-name" className="block text-sm font-semibold text-[#f5f5f5] mb-1.5">
@@ -227,9 +205,10 @@ export default function BathroomLeadForm() {
         </select>
       </div>
 
+      <EstimateFields />
       {status === "error" && (
         <p role="alert" className="text-red-400 text-sm text-center">
-          Something went wrong. Please try again or call (714) 487-1860.
+          We couldn’t confirm your request. Please try again or call (714) 487-1860.
         </p>
       )}
 

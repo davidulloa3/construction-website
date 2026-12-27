@@ -74,7 +74,7 @@ export default async function LocationPage({ params }: Props) {
   };
 
   return (
-    <div style={{paddingTop:"var(--bar)"}}><Breadcrumbs trail={[["Service areas","/locations"],[location.name,"/locations/"+city]]}/>
+    <div className="design local"><Breadcrumbs trail={[["Service areas","/locations"],[location.name,"/locations/"+city]]}/>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -90,7 +90,7 @@ export default async function LocationPage({ params }: Props) {
           fill sizes="100vw"
           src="/images/hero.jpg"
           alt="Wood vanity and stone wall in a remodeled bathroom"
-          className="absolute inset-0 w-full h-full object-cover opacity-40"
+          className="absolute inset-0 w-full h-full object-cover"
           preload
         />
         <div className="absolute inset-0 hero-overlay" aria-hidden="true" />

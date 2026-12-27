@@ -1,10 +1,7 @@
 "use client";
+import { EstimateFields, submitEstimate } from "@/components/EstimateFields";
 
 import { useState } from "react";
-
-// Same endpoint the site's LeadCaptureForm posts to, reused verbatim.
-const RAILWAY_URL =
-  "https://ulloa-nurture-production.up.railway.app/webhook/formspree";
 
 // Homepage (LeadCaptureForm) service options, plus ADU Construction and Smart
 // Home Upgrades.
@@ -60,18 +57,8 @@ export default function InlineEstimateForm({
       )?.value ?? "";
 
     try {
-      const res = await fetch(RAILWAY_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: get("name"),
-          phone: get("phone"),
-          email: "",
-          service: get("service"),
-          message: get("message"),
-        }),
-      });
-      setStatus(res.ok ? "succeeded" : "error");
+      const stored = await submitEstimate(form, get("service"), get("message"));
+      setStatus(stored ? "succeeded" : "idle");
     } catch {
       setStatus("error");
     }
@@ -79,7 +66,7 @@ export default function InlineEstimateForm({
 
   return (
     <section
-      className={`py-16 ${bg}`}
+      className={`inquiry py-16 ${bg}`}
       aria-labelledby="inline-estimate-heading"
     >
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -126,7 +113,7 @@ export default function InlineEstimateForm({
         ) : (
           <>
             <p className="text-[#a0a0a0] text-center mb-8">{subheading}</p>
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form method="post" onSubmit={handleSubmit} className="space-y-4">
               {/* Full Name */}
               <div>
                 <label
@@ -206,9 +193,10 @@ export default function InlineEstimateForm({
                 />
               </div>
 
+              <EstimateFields city email={false} />
               {status === "error" && (
                 <p role="alert" className="text-red-400 text-sm text-center">
-                  Something went wrong. Please try again or call (714) 487-1860.
+                  We couldn’t confirm your request. Please try again or call (714) 487-1860.
                 </p>
               )}
 

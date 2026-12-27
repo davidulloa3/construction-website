@@ -842,3 +842,285 @@ footer a:hover {
     padding-top: 32px;
   }
 }
+
+/* Shared editorial pages */
+.editorial h1,
+.local h1,
+.consult h1 {
+  font-size: clamp(38px, 5.3vw, 98px);
+  overflow-wrap: anywhere;
+}
+.editorial .actions {
+  flex-wrap: wrap;
+}
+.editorial .reading a,
+.region a {
+  padding-block: 10px;
+}
+.editorial .reading a:hover,
+.region a:hover,
+.story-title:hover {
+  color: var(--bronze);
+}
+.region {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 7vw;
+}
+.region p,
+.story p,
+.article-copy {
+  color: #514d44;
+  line-height: 1.75;
+  margin-block: 20px;
+}
+.region .line {
+  display: table;
+  font-size: 14px;
+}
+.region ul,
+.stories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3vw;
+  align-content: start;
+}
+.region li a {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hair);
+  align-items: center;
+  padding-block: 16px;
+}
+.stories {
+  margin-top: 40px;
+  row-gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+}
+.story,
+.lead-story {
+  position: relative;
+}
+.story-title:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.story:focus-within,
+.lead-story:focus-within {
+  outline: 2px solid var(--bronze);
+  outline-offset: 4px;
+}
+.editorial .dateline {
+  font-size: 14px;
+  color: var(--bronze);
+}
+.journal-photo {
+  position: relative;
+  aspect-ratio: 1.45;
+  overflow: hidden;
+  background: var(--hair);
+}
+.journal-photo figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  color: white;
+  background: var(--ink);
+  padding: 8px 12px;
+  font-size: 12px;
+}
+.story:has(.journal-photo):hover img,
+.lead-story:hover img {
+  transform: scale(1.025);
+}
+.journal-photo img {
+  transition: transform 0.6s;
+}
+.story:not(:has(figure)) {
+  border-top: 1px solid var(--bronze);
+}
+.reader h1 {
+  font-size: clamp(36px, 4.6vw, 75px);
+}
+.article-copy {
+  font-size: clamp(17px, 1.2vw, 21px);
+  margin-block: 42px;
+  overflow-wrap: anywhere;
+}
+.article-copy :is(h2, h3) {
+  color: var(--ink);
+  margin: 1.4em 0 0.6em;
+}
+.article-copy h2,
+.consult h2,
+.local h2 {
+  font: 400 clamp(30px, 3vw, 54px) / 1.12 var(--serif);
+  letter-spacing: -0.035em;
+}
+.article-copy :is(p, ul, ol) {
+  margin-bottom: 1.25em;
+}
+.article-copy :is(ul, ol) {
+  padding-left: 1.4em;
+  list-style: revert;
+}
+.article-copy a {
+  color: var(--bronze) !important;
+  text-decoration: underline;
+}
+.article-copy :is(td, th, tr) {
+  color: var(--ink) !important;
+  border-color: var(--hair) !important;
+  background: var(--paper) !important;
+  font-size: 0.9em;
+}
+@media (max-width: 760px) {
+  .region,
+  .stories {
+    grid-template-columns: 100%;
+  }
+  .region ul {
+    grid-template-columns: 1fr;
+  }
+}
+/* Shared area, service and campaign templates */
+.local {
+  --color-amber-400: var(--bronze);
+  --color-amber-500: var(--bronze);
+  overflow-wrap: anywhere;
+}
+.local section:not(:has(> .hero-overlay)) {
+  background: var(--paper);
+  color: var(--ink);
+}
+.local section:nth-of-type(odd):not(:has(> .hero-overlay)),
+.local section.inquiry {
+  background: #eeeae1;
+}
+.local
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    p,
+    li,
+    summary,
+    address,
+    blockquote,
+    small,
+    span,
+    label,
+    details,
+    .local-links
+  ) {
+  color: inherit;
+}
+.local :is([class*="rounded-"], [class*="border-"]) {
+  border-color: var(--hair);
+  border-radius: 0;
+  box-shadow: none;
+}
+.local :is(div, li, article, a, details)[class*="bg-["]:not(.absolute) {
+  background: transparent;
+  color: inherit;
+}
+.local :is(a, button)[class*="text-"] {
+  color: inherit;
+}
+.local :is(a, button)[class*="bg-"]:not(.group):not([class*="border"]),
+.local a.bg-white,
+.local button[type="submit"] {
+  background: var(--ink);
+  color: white;
+  box-shadow: none;
+}
+.local a.group:hover,
+.local a:hover:not([class*="bg-"]) {
+  color: var(--bronze);
+  border-color: var(--bronze);
+}
+.local section:has(> .hero-overlay) {
+  color: white;
+  background: #211e19;
+}
+.local .hero-overlay {
+  background: #1a170f99;
+}
+.local .hero-overlay + div.absolute {
+  display: none;
+}
+.local .hero-overlay ~ div p:first-child {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.local .hero-overlay ~ div a {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  scale: 1;
+}
+.local .hero-overlay ~ div a:hover,
+.local button[type="submit"]:hover {
+  color: white !important;
+  background: var(--bronze) !important;
+}
+.local :is(a, button):focus-visible {
+  outline-color: var(--bronze);
+}
+.local .hero-overlay ~ div a:focus-visible {
+  outline-color: white;
+}
+.local :is(input, textarea, select) {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #91897c;
+}
+.local :is(input, textarea)::placeholder {
+  color: #585449;
+}
+.local .fill-amber-500,
+.local svg[class*="fill-["] {
+  fill: var(--bronze);
+}
+.consult {
+  padding-top: var(--bar);
+}
+.consult a[href^="mailto"] {
+  overflow-wrap: anywhere;
+}
+.preferences {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.preferences legend {
+  font-weight: 600;
+  padding-top: 14px;
+}
+.preferences fieldset label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  padding: 8px 0;
+}
+.preferences input[type="checkbox"] {
+  appearance: auto;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  accent-color: var(--bronze);
+}
+.preferences fieldset p {
+  font-size: 13px;
+  margin: 4px 0 !important;
+}
+.local a[style*="color"] {
+  color: var(--bronze) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+form:has(.preferences [role="note"]) button[type="submit"] {
+  display: none;
+}

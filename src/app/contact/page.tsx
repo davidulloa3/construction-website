@@ -1,9 +1,8 @@
 "use client";
+import { EstimateFields, submitEstimate } from "@/components/EstimateFields";
 
 import { useState } from "react";
 
-
-const RAILWAY_URL = "https://ulloa-nurture-production.up.railway.app/webhook/formspree";
 const serviceTypes = [
   "Kitchen Remodel",
   "Bathroom Remodel",
@@ -20,23 +19,10 @@ export default function ContactPage() {
     setStatus("submitting");
 
     const form = e.currentTarget;
-    const data = {
-      name:    (form.elements.namedItem("name")    as HTMLInputElement).value,
-      email:   (form.elements.namedItem("email")   as HTMLInputElement).value,
-      phone:   (form.elements.namedItem("phone")   as HTMLInputElement).value,
-      service: (form.elements.namedItem("service") as HTMLSelectElement).value,
-      message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
-    };
-
+    const data = new FormData(form);
     try {
-      const res = await fetch(RAILWAY_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-
-      if (!res.ok) throw new Error("Submission failed");
-      setStatus("success");
+      const stored = await submitEstimate(form, String(data.get("service") || ""), String(data.get("message") || ""));
+      setStatus(stored ? "success" : "idle");
     } catch {
       setStatus("error");
     }
@@ -62,7 +48,6 @@ export default function ContactPage() {
       </section>
 
       {/* Process */}
-
 
       {/* Main content */}
       <section className="py-16 bg-[#0f0f0f]" aria-label="Contact information and form">
@@ -175,7 +160,7 @@ export default function ContactPage() {
                     </p>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} aria-label="Contact form for Ulloa Construction">
+                  <form method="post" onSubmit={handleSubmit} aria-label="Contact form for Ulloa Construction">
                     <h2 className="text-2xl font-black text-[#f5f5f5] mb-2">
                       Request a Free Estimate
                     </h2>
@@ -271,9 +256,10 @@ export default function ContactPage() {
                       />
                     </div>
 
+                    <EstimateFields />
                     {status === "error" && (
                       <p role="alert" className="text-red-400 text-sm mb-4">
-                        Something went wrong. Please try again or call us at (714) 487-1860.
+                        We couldn’t confirm your request. Please try again or call us at (714) 487-1860.
                       </p>
                     )}
 

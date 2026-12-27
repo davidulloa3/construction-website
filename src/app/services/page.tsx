@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -155,7 +156,7 @@ const services: Array<{
 
 export default function ServicesPage() {
   return (
-    <div className="pt-16">
+    <div className="design local">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesFaqJsonLd).replace(/</g, "\\u003c") }}
@@ -207,7 +208,7 @@ export default function ServicesPage() {
                 <div className={`${i % 2 === 1 ? "lg:order-2" : ""}`}>
                   <div className="rounded-2xl overflow-hidden shadow-xl aspect-[16/10] bg-[#2a2a2a]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image width={1000} height={625} sizes="(max-width:1024px) 90vw, 45vw"
                       src={service.image}
                       alt={`${service.title} by Ulloa Construction in Orange County, CA`}
                       className="w-full h-full object-cover"

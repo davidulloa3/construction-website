@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import BathroomLeadForm from "@/components/BathroomLeadForm";
@@ -129,7 +130,7 @@ const jsonLd = {
 
 export default function BathroomRemodelingPage() {
   return (
-    <div className="pt-16">
+    <div className="design local">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -141,14 +142,10 @@ export default function BathroomRemodelingPage() {
         aria-labelledby="hero-heading"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image fill sizes="100vw" preload
           src="/images/gallery-5.jpg"
           alt="Luxury bathroom remodel completed by Ulloa Construction in Orange County, CA"
-          className="absolute inset-0 w-full h-full object-cover"
-          fetchPriority="high"
-          width={1600}
-          height={1200}
-        />
+          className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 hero-overlay" aria-hidden="true" />
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#1565c0]" aria-hidden="true" />
 
@@ -483,7 +480,7 @@ export default function BathroomRemodelingPage() {
             </h2>
           </div>
 
-          <div className="space-y-3" role="list">
+          <div className="space-y-3">
             {faqs.map((faq) => (
               <details
                 key={faq.question}

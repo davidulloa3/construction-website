@@ -1,8 +1,7 @@
 "use client";
+import { EstimateFields, submitEstimate } from "@/components/EstimateFields";
 
 import { useState, useRef } from "react";
-
-const RAILWAY_URL = "https://ulloa-nurture-production.up.railway.app/webhook/formspree";
 
 type Status = "idle" | "submitting" | "succeeded" | "error";
 
@@ -19,18 +18,8 @@ export default function LeadCaptureForm() {
       (form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement)?.value ?? "";
 
     try {
-      const res = await fetch(RAILWAY_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name:    get("name"),
-          phone:   get("phone"),
-          email:   get("email"),
-          service: get("service"),
-          message: `Timeline: ${get("timeline")} | ${get("message")}`,
-        }),
-      });
-      setStatus(res.ok ? "succeeded" : "error");
+      const stored = await submitEstimate(form, get("service"), `Timeline: ${get("timeline")} | ${get("message")}`);
+      setStatus(stored ? "succeeded" : "idle");
     } catch {
       setStatus("error");
     }
@@ -66,7 +55,7 @@ export default function LeadCaptureForm() {
   }
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+    <form method="post" ref={formRef} onSubmit={handleSubmit} className="space-y-4">
       {/* Full Name */}
       <div>
         <label htmlFor="lead-name" className="block text-sm font-semibold text-[#f5f5f5] mb-1.5">
@@ -175,9 +164,10 @@ export default function LeadCaptureForm() {
         />
       </div>
 
+      <EstimateFields city />
       {status === "error" && (
         <p role="alert" className="text-red-400 text-sm text-center">
-          Something went wrong. Please try again or call (714) 487-1860.
+          We couldn’t confirm your request. Please try again or call (714) 487-1860.
         </p>
       )}
 

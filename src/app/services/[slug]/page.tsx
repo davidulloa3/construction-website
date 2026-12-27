@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {Breadcrumbs,businessId} from "@/components/SearchContext";
 import {Primary,studios} from "@/components/Design";
 import type { Metadata } from "next";
@@ -119,7 +120,7 @@ export default async function ServiceSlugPage({ params }: Props) {
     : null;
 
   return (
-    <div style={{paddingTop:"var(--bar)"}}><Breadcrumbs trail={[["Services","/services"],[service.name,"/services/"+slug]]}/>
+    <div className="design local"><Breadcrumbs trail={[["Services","/services"],[service.name,"/services/"+slug]]}/>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c") }}
@@ -133,7 +134,7 @@ export default async function ServiceSlugPage({ params }: Props) {
 
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden" aria-labelledby="service-hero-heading">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={service.heroImage} alt={`${service.name} contractor serving Anaheim and Orange County CA - Ulloa Construction`} className="absolute inset-0 w-full h-full object-cover" fetchPriority="high" width={1600} height={900} />
+        <Image fill sizes="100vw" preload  src={service.heroImage} alt={`${service.name} contractor serving Anaheim and Orange County CA - Ulloa Construction`} className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 hero-overlay" aria-hidden="true" />
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#1565c0]" aria-hidden="true" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
