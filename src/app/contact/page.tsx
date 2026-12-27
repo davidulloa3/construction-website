@@ -63,7 +63,6 @@ export default function ContactPage() {
                   <a
                     href="tel:+17144871860"
                     className="flex items-start gap-4 group"
-                    aria-label="Call Ulloa Construction at (714) 487-1860"
                   >
                     <div className="w-12 h-12 bg-[#725437]/10 border border-[#725437]/20 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-[#725437] group-hover:border-[#725437] transition-colors">
                       <svg viewBox="0 0 24 24" className="w-5 h-5 fill-[#725437] group-hover:fill-white transition-colors" aria-hidden="true">
@@ -81,7 +80,6 @@ export default function ContactPage() {
                   <a
                     href="mailto:info@ulloa-construction.com"
                     className="flex items-start gap-4 group"
-                    aria-label="Email Ulloa Construction at info@ulloa-construction.com"
                   >
                     <div className="w-12 h-12 bg-[#725437]/10 border border-[#725437]/20 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-[#725437] group-hover:border-[#725437] transition-colors">
                       <svg viewBox="0 0 24 24" className="w-5 h-5 fill-[#725437] group-hover:fill-white transition-colors" aria-hidden="true">
@@ -267,7 +265,6 @@ export default function ContactPage() {
                       type="submit"
                       disabled={status === "submitting"}
                       className="w-full bg-[#725437] hover:bg-amber-600 disabled:opacity-60 text-white font-bold py-4 rounded-xl transition-all hover:scale-[1.01] shadow-lg shadow-[#725437]/20 text-lg"
-                      aria-label="Submit contact form to Ulloa Construction"
                     >
                       {status === "submitting" ? "Sending…" : "Send My Request"}
                     </button>
