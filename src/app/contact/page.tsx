@@ -145,7 +145,7 @@ export default function ContactPage() {
             </div>
 
             {/* Right: Form */}
-            <div className="lg:col-span-3">
+            <div className="lg:col-span-3" id="request">
               <div className="bg-[#1a1a1a] rounded-3xl p-8 border border-[#2a2a2a]">
                 {status === "success" ? (
                   <div role="status" className="text-center py-12">

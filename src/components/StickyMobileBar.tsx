@@ -20,16 +20,16 @@ export default function StickyMobileBar() {
         <span className="font-semibold text-sm">(714) 487-1860</span>
       </a>
 
-      {/* Get a Quote */}
+      {/* Free Estimate */}
       <Link
-        href="/contact"
+        href="/contact#request"
         className="flex-1 flex items-center justify-center gap-2 bg-[#1565c0] hover:bg-[#1e88e5] text-white font-bold text-sm transition-colors"
         prefetch={false}
       >
         <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
           <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 11h-3v3h-2v-3H8v-2h3V8h2v3h3v2z" />
         </svg>
-        Get a Quote
+        Free Estimate
       </Link>
     </div>
   );

@@ -57,8 +57,22 @@ export default function Navbar() {
         onClick={() => setOpen(!open)}
       >
         {open ? "Close" : "Menu"}
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 22 22"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          aria-hidden="true"
+        >
+          <path d={open ? "M4 4l14 14M18 4L4 18" : "M1 5h20M1 11h20M1 17h20"} />
+        </svg>
       </button>
       <nav aria-label="Primary" id="navigation" data-open={open}>
+        <Link className="mobile-home" prefetch={false} href="/" onClick={close}>
+          Home
+        </Link>
         <details ref={menu}>
           <summary>
             Services <span aria-hidden>⌄</span>

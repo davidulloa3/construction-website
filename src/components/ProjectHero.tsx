@@ -21,12 +21,6 @@ export default function ProjectHero() {
       {index === 0 ? (
         <picture>
           <source
-            media="(max-width: 760px) and (orientation: portrait)"
-            type="image/avif"
-            srcSet="/images/remodel/anaheim-hills-kitchen-720.avif 720w, /images/remodel/anaheim-hills-kitchen-1080.avif 1080w"
-            sizes="100vw"
-          />
-          <source
             type="image/avif"
             srcSet="/images/remodel/anaheim-hills-kitchen-1280.avif 1280w, /images/remodel/anaheim-hills-kitchen-1920.avif 1920w"
             sizes="100vw"
