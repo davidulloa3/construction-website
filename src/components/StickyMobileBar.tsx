@@ -4,7 +4,7 @@ export default function StickyMobileBar() {
   return (
     <div
       className="lg:hidden fixed bottom-0 left-0 right-0 z-50 h-14 flex"
-      style={{ borderTop: "1px solid #1565c0", backgroundColor: "#0f0f0f" }}
+      style={{ borderTop: "1px solid #887761", backgroundColor: "#0f0f0f" }}
       role="navigation"
       aria-label="Mobile quick actions"
     >

@@ -1,0 +1,137 @@
+"use client";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
+const stages = [
+  [
+    "frame",
+    "Framing",
+    "Exposed studs and ceiling joists around the kitchen openings",
+  ],
+  [
+    "drywall",
+    "Drywall",
+    "Taped drywall and plumbing connections on the back wall",
+  ],
+  [
+    "boxes",
+    "Cabinet boxes",
+    "Unfinished wood cabinets around the island and perimeter",
+  ],
+  [
+    "finish",
+    "Completed kitchen",
+    "White island with pendant lighting and dark wood floors",
+  ],
+];
+export default function RemodelStory() {
+  const track = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(3);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const el = track.current;
+    if (!el || failed) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const layers = el.querySelectorAll<HTMLImageElement>(".stages img");
+    let frame = 0;
+    function update() {
+      frame = 0;
+      if (!el) return;
+      if (motion.matches) {
+        for (const layer of layers) layer.style.removeProperty("clip-path");
+        return;
+      }
+      const { top, height } = el.getBoundingClientRect();
+      const panel = el.firstElementChild as HTMLElement;
+      const start = Number.parseFloat(getComputedStyle(panel).top);
+      const progress = (start - top) / (height - panel.offsetHeight);
+      // Hold each stage still at its midpoint, scrubbing only the reveal between stages.
+      layers.forEach((layer, i) => {
+        if (i === 0) return;
+        const hidden = Math.min(1, Math.max(0, 0.5 + (i - 4 * progress) * 1.6));
+        layer.style.clipPath = "inset(0 " + hidden * 100 + "% 0 0)";
+      });
+      setActive(Math.max(0, Math.min(3, Math.floor(progress * 4))));
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    setReady(true);
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    motion.addEventListener("change", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      for (const layer of layers) layer.style.removeProperty("clip-path");
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      motion.removeEventListener("change", schedule);
+    };
+  }, [failed]);
+  function select(index: number) {
+    const el = track.current;
+    if (!el) return;
+    setActive(index);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const panel = el.firstElementChild as HTMLElement;
+    const offset = Number.parseFloat(getComputedStyle(panel).top);
+    window.scrollTo({
+      top:
+        scrollY +
+        el.getBoundingClientRect().top -
+        offset +
+        ((index + 0.5) / 4) * (el.offsetHeight - panel.offsetHeight),
+      behavior: "instant",
+    });
+  }
+  return (
+    <section
+      id="transformations"
+      aria-label="Kitchen remodel stages"
+      className="track"
+      ref={track}
+      data-live={ready && !failed}
+    >
+      <div className="panel">
+        <div className="caption">
+          <h2>From frame to finish</h2>
+          <p>Kitchen concept visualization</p>
+        </div>
+        <div className="stages">
+          {stages.map(([file, , alt], i) => (
+            <Image
+              key={file}
+              fill
+              sizes="(max-width: 760px) 100vw, 88vw"
+              src={"/story/" + file + ".webp"}
+              alt={alt}
+              aria-hidden={active !== i}
+              data-visible={i === active}
+              onError={() => {
+                setActive(file === "finish" ? 0 : 3);
+                setFailed(true);
+              }}
+            />
+          ))}
+        </div>
+        {ready && !failed && (
+          <div className="steps">
+            {stages.map(([file, label], i) => (
+              <button
+                key={file}
+                type="button"
+                aria-pressed={active === i}
+                onClick={() => select(i)}
+              >
+                <span>0{i + 1}</span>
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

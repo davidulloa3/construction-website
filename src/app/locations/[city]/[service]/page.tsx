@@ -172,8 +172,7 @@ export default async function CityServicePage({ params }: Props) {
             <span className="text-[#1565c0]">{cityName}</span>
           </h2>
           <p className="text-[#a0a0a0] mb-10">
-            Every job is performed by our own licensed crew. CSLB #1144906,
-            fully insured, and based in Orange County.
+            Ulloa Construction is based in Anaheim, Orange County. CSLB #1144906.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {template.services.map((item) => (

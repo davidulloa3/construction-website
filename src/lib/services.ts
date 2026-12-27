@@ -48,10 +48,10 @@ export const services: ServiceData[] = [
     slug: "kitchen-remodeling",
     name: "Kitchen Remodeling",
     heroImage: "/images/gallery-2.jpg",
-    beforeImage: "/images/948faca5-dc3e-439f-94ed-5275d9ba7f87.png",
-    afterImage: "/images/IMG_0671.png",
+    beforeImage: "/images/948faca5-dc3e-439f-94ed-5275d9ba7f87.webp",
+    afterImage: "/images/IMG_0671.webp",
     intro:
-      "Your kitchen is the most-used room in your home, and a thoughtful remodel changes everything about how your family lives. Ulloa Construction has delivered hundreds of kitchen renovations across Orange County, from open-concept conversions in Anaheim Hills to custom cabinet builds in Irvine, with honest pricing and no subcontractor runaround. We coordinate every trade, pull all required permits, and provide a detailed written scope before any work begins. Every kitchen we build is backed by CSLB License #1144906 and full general liability insurance.",
+      "Your kitchen is the most-used room in your home, and a thoughtful remodel changes everything about how your family lives. Ulloa Construction has delivered hundreds of kitchen renovations across Orange County, from open-concept conversions in Anaheim Hills to custom cabinet builds in Irvine, with honest pricing and no subcontractor runaround. We coordinate every trade, pull all required permits, and provide a detailed written scope before any work begins. Every kitchen we build is backed by CSLB License #1144906.",
     included: [
       "Full layout reconfiguration and open-concept wall removal",
       "Custom and semi-custom cabinet design, fabrication, and installation",
@@ -101,7 +101,7 @@ export const services: ServiceData[] = [
     beforeImage: "/images/5185400809350868211.jpeg",
     afterImage: "/images/431122808612452824.jpeg",
     intro:
-      "A bathroom remodel is one of the highest-return investments an Orange County homeowner can make, and one of the easiest to get wrong without the right contractor. Ulloa Construction handles bathroom remodels throughout Anaheim, Irvine, Fullerton, and the greater OC area, from secondary bath updates with new tile and vanities to full master bathroom overhauls with custom walk-in showers and heated floors. We take care of waterproofing, ventilation, tile layout, plumbing, and electrical coordination so you have one licensed contractor from demo to final inspection. Our work meets Orange County seismic and moisture codes and is fully insured under CSLB License #1144906.",
+      "A bathroom remodel is one of the highest-return investments an Orange County homeowner can make, and one of the easiest to get wrong without the right contractor. Ulloa Construction handles bathroom remodels throughout Anaheim, Irvine, Fullerton, and the greater OC area, from secondary bath updates with new tile and vanities to full master bathroom overhauls with custom walk-in showers and heated floors. We take care of waterproofing, ventilation, tile layout, plumbing, and electrical coordination so you have one licensed contractor from demo to final inspection. Our work meets Orange County seismic and moisture codes and is completed under CSLB License #1144906.",
     included: [
       "Full demo and subfloor waterproofing with RedGard or Schluter membrane",
       "Custom walk-in shower design, curb-less entry, and niche construction",
@@ -154,7 +154,7 @@ export const services: ServiceData[] = [
     beforeImage: "/images/5185400809350868211.jpeg",
     afterImage: "/images/431122808612452824.jpeg",
     intro:
-      "A well-done bathroom renovation adds lasting comfort and real value to your Orange County home. Ulloa Construction handles bathroom remodels throughout Anaheim, Irvine, and the greater OC area, from master suite overhauls with custom walk-in showers to secondary bath updates with new vanities and tile. We take care of waterproofing, ventilation, tile layout, and all plumbing coordination so you have one licensed contractor from demo to final inspection. Our work meets Orange County seismic and moisture codes, and is fully insured under CSLB #1144906.",
+      "A well-done bathroom renovation adds lasting comfort and real value to your Orange County home. Ulloa Construction handles bathroom remodels throughout Anaheim, Irvine, and the greater OC area, from master suite overhauls with custom walk-in showers to secondary bath updates with new vanities and tile. We take care of waterproofing, ventilation, tile layout, and all plumbing coordination so you have one licensed contractor from demo to final inspection. Our work meets Orange County seismic and moisture codes, and is completed under CSLB #1144906.",
     included: [
       "Full demo and subfloor waterproofing with RedGard membrane",
       "Custom walk-in shower design, curb-less entry, and niche construction",
@@ -202,7 +202,7 @@ export const services: ServiceData[] = [
     beforeImage: "/images/gallery-5.jpg",
     afterImage: "/images/hero.jpg",
     intro:
-      "A failing roof in Orange County can go from a minor leak to significant structural damage within one rainy season. Ulloa Construction provides full residential roofing services across Anaheim and the greater OC area, from complete tear-offs and re-roofing to targeted repair and attic ventilation upgrades. We work with asphalt shingles, flat roof systems, and concrete tile, and every project includes a thorough inspection, photographic documentation, and a written estimate before any material is ordered. Our roofing crews are licensed under CSLB #1144906 and carry full workers' comp and general liability insurance.",
+      "A failing roof in Orange County can go from a minor leak to significant structural damage within one rainy season. Ulloa Construction provides full residential roofing services across Anaheim and the greater OC area, from complete tear-offs and re-roofing to targeted repair and attic ventilation upgrades. We work with asphalt shingles, flat roof systems, and concrete tile, and every project includes a thorough inspection, photographic documentation, and a written estimate before any material is ordered. Our roofing crews are licensed under CSLB #1144906.",
     included: [
       "Full roof tear-off and underlayment replacement",
       "Asphalt shingle installation (Class A fire rated)",
@@ -226,7 +226,7 @@ export const services: ServiceData[] = [
     beforeImage: "/images/gallery-9.jpg",
     afterImage: "/images/gallery-6.jpg",
     intro:
-      "A professional paint job in Anaheim or Orange County does more than change color. It refreshes surfaces, protects against moisture, and elevates the entire look of a home. Ulloa Construction provides interior and exterior painting services using premium materials from Sherwin-Williams and Benjamin Moore, with meticulous surface prep that ensures clean lines and long-lasting adhesion. We protect your furniture and floors, mask all trim and fixtures, and apply the right primer for each substrate. Our crews are licensed, insured under CSLB #1144906, and work with minimal disruption to your daily routine.",
+      "A professional paint job in Anaheim or Orange County does more than change color. It refreshes surfaces, protects against moisture, and elevates the entire look of a home. Ulloa Construction provides interior and exterior painting services using premium materials from Sherwin-Williams and Benjamin Moore, with meticulous surface prep that ensures clean lines and long-lasting adhesion. We protect your furniture and floors, mask all trim and fixtures, and apply the right primer for each substrate. Our crews are licensed under CSLB #1144906, and work with minimal disruption to your daily routine.",
     included: [
       "Color consultation and paint selection assistance",
       "Full surface prep: sanding, patching, skim coat where needed",
@@ -274,7 +274,7 @@ export const services: ServiceData[] = [
     beforeImage: "/images/gallery-9.jpg",
     afterImage: "/images/hero.jpg",
     intro:
-      "New windows are one of the highest-impact upgrades for energy efficiency and curb appeal in an Anaheim or Orange County home. Ulloa Construction installs energy-efficient vinyl, fiberglass, and aluminum-clad windows from trusted manufacturers, with proper flashing, insulation, and sealing to meet California Title 24 energy standards. We handle permit coordination with your local building department, precision measurement, and finish work on both the interior and exterior, giving you a watertight installation that looks completely finished. Our window crews operate under CSLB #1144906 with full insurance coverage.",
+      "New windows are one of the highest-impact upgrades for energy efficiency and curb appeal in an Anaheim or Orange County home. Ulloa Construction installs energy-efficient vinyl, fiberglass, and aluminum-clad windows from trusted manufacturers, with proper flashing, insulation, and sealing to meet California Title 24 energy standards. We handle permit coordination with your local building department, precision measurement, and finish work on both the interior and exterior, giving you a watertight installation that looks completely finished. Our window crews operate under CSLB #1144906.",
     included: [
       "Full window measurement, ordering, and permit coordination",
       "Removal of existing windows with frame inspection",
@@ -396,7 +396,7 @@ export const services: ServiceData[] = [
     beforeImage: "/images/gallery-5.jpg",
     afterImage: "/images/gallery-10.jpg",
     intro:
-      "ADU construction in Orange County has become one of the smartest investments a homeowner can make. An Accessory Dwelling Unit adds living space, rental income potential, and long-term property value, all without the cost and disruption of moving. Ulloa Construction builds detached ADUs, attached ADUs, and garage conversion ADUs throughout Anaheim, Irvine, Fullerton, and the greater Orange County area. We handle the full scope: architectural planning support, permit acquisition from your city's building department, foundation work, framing, utility connections, and complete interior finish. Every ADU we build is licensed under CSLB #1144906 with full general liability and workers' compensation insurance.",
+      "ADU construction in Orange County has become one of the smartest investments a homeowner can make. An Accessory Dwelling Unit adds living space, rental income potential, and long-term property value, all without the cost and disruption of moving. Ulloa Construction builds detached ADUs, attached ADUs, and garage conversion ADUs throughout Anaheim, Irvine, Fullerton, and the greater Orange County area. We handle the full scope: architectural planning support, permit acquisition from your city's building department, foundation work, framing, utility connections, and complete interior finish. Every ADU we build is licensed under CSLB #1144906.",
     included: [
       "Site evaluation, design consultation, and architectural planning support",
       "Permit acquisition with city building department and utility providers",
@@ -470,7 +470,7 @@ export const services: ServiceData[] = [
     beforeImage: "/images/gallery-9.jpg",
     afterImage: "/images/gallery-7.jpg",
     intro:
-      "Sometimes a home needs more than one updated room. It needs an interior overhaul that makes every space feel intentional and connected. Ulloa Construction delivers whole-home interior remodels across Anaheim and Orange County, coordinating flooring, trim, doors, paint, lighting, and structural changes as a single project under one licensed contractor. We sequence trades efficiently to minimize disruption, communicate daily on progress, and provide a detailed project schedule before work begins. Every interior remodel is completed under CSLB License #1144906 with full workers' comp and liability insurance.",
+      "Sometimes a home needs more than one updated room. It needs an interior overhaul that makes every space feel intentional and connected. Ulloa Construction delivers whole-home interior remodels across Anaheim and Orange County, coordinating flooring, trim, doors, paint, lighting, and structural changes as a single project under one licensed contractor. We sequence trades efficiently to minimize disruption, communicate daily on progress, and provide a detailed project schedule before work begins. Every interior remodel is completed under CSLB License #1144906.",
     included: [
       "Open-concept conversion: load-bearing wall removal with engineered beam",
       "Whole-home flooring installation and transitions",
@@ -531,7 +531,7 @@ export const services: ServiceData[] = [
       "Smart Home Upgrades | Orange County Licensed Contractor | Ulloa Construction",
     h1: "Smart Home Upgrades in Orange County",
     intro:
-      "A smart home used to mean a few voice speakers and a video doorbell. Today it means lighting, climate, security, and entertainment that all work together as one system, installed cleanly and wired to code. Ulloa Construction installs smart lighting, smart thermostats, security cameras, and whole-home automation for homeowners throughout Anaheim, Irvine, Fullerton, and the greater Orange County area. We handle the electrical side the right way, pull permits when the work requires them, and make the finished install look built-in rather than bolted on. Every project is backed by CSLB License #1144906 and full liability insurance.",
+      "A smart home used to mean a few voice speakers and a video doorbell. Today it means lighting, climate, security, and entertainment that all work together as one system, installed cleanly and wired to code. Ulloa Construction installs smart lighting, smart thermostats, security cameras, and whole-home automation for homeowners throughout Anaheim, Irvine, Fullerton, and the greater Orange County area. We handle the electrical side the right way, pull permits when the work requires them, and make the finished install look built-in rather than bolted on. Every project is backed by CSLB License #1144906.",
     crossLink: {
       before:
         "Already planning a remodel? The best time to add smart lighting and automation is while the walls are open. See how this fits into a full ",
@@ -558,7 +558,7 @@ export const services: ServiceData[] = [
 <p>This is built for Orange County homeowners who are already doing a remodel or renovation and want to modernize while the walls are open. That is the single smartest time to wire for smart home features. Running low-voltage and line-voltage wiring, adding neutral wires, and setting up hardwired cameras and switches costs a fraction of what a retrofit costs once the drywall is back up. If you are updating a kitchen, opening a wall, or reworking your interior, adding smart lighting and automation to the same project means one crew, one permit, and one finished result instead of tearing back into a wall you just closed.</p>
 
 <h2>What Sets a Licensed Install Apart From DIY</h2>
-<p>Plenty of smart home gear is genuinely DIY-friendly, and we will tell you honestly when you do not need us. Screw in a smart bulb, plug in a smart plug, or mount a battery camera yourself and save the money. But the moment a project involves opening a wall, adding a circuit, dealing with a missing neutral, adding a doorbell transformer, or touching your panel, that is licensed electrical work. We pull the permits, the work is inspected and code-compliant, and it is all insured under CSLB License #1144906. That protects you if anything ever goes wrong and keeps your home clean when a buyer's inspector starts asking questions at resale. Bad electrical work is a fire risk, and it is not the place to cut corners.</p>
+<p>Plenty of smart home gear is genuinely DIY-friendly, and we will tell you honestly when you do not need us. Screw in a smart bulb, plug in a smart plug, or mount a battery camera yourself and save the money. But the moment a project involves opening a wall, adding a circuit, dealing with a missing neutral, adding a doorbell transformer, or touching your panel, that is licensed electrical work. We pull the permits, the work is inspected and code-compliant under CSLB License #1144906. Bad electrical work is a fire risk, and it is not the place to cut corners.</p>
 `,
     included: [
       "Smart dimmer and switch installation (Lutron, Kasa, Philips Hue)",

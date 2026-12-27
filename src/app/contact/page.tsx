@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import ZigzagTimeline from "@/components/ZigzagTimeline";
+
 
 const RAILWAY_URL = "https://ulloa-nurture-production.up.railway.app/webhook/formspree";
 const serviceTypes = [
@@ -43,9 +43,9 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="pt-16">
+    <div className="consult pt-16">
       {/* Header */}
-      <section className="bg-[#0f0f0f] py-20" aria-labelledby="contact-page-heading">
+      <section className="bg-[#0f0f0f] pt-16 pb-2" aria-labelledby="contact-page-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-amber-400 font-semibold text-sm uppercase tracking-widest mb-4">
             Let&apos;s Talk
@@ -54,7 +54,7 @@ export default function ContactPage() {
             Contact Ulloa
             <span className="text-amber-400"> Construction</span>
           </h1>
-          <p className="text-amber-400 text-sm font-medium mb-4">CSLB Lic. #1144906. Licensed &amp; Insured.</p>
+          <p className="text-amber-400 text-sm font-medium mb-4">CSLB Lic. #1144906.</p>
           <p className="text-xl text-[#a0a0a0] max-w-2xl mx-auto">
             Ready to get started? Call us or fill out the form below. We will follow up within 24 hours to talk through your project.
           </p>
@@ -62,7 +62,7 @@ export default function ContactPage() {
       </section>
 
       {/* Process */}
-      <ZigzagTimeline />
+
 
       {/* Main content */}
       <section className="py-16 bg-[#0f0f0f]" aria-label="Contact information and form">
@@ -133,7 +133,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="font-semibold text-[#f5f5f5]">CSLB Lic. #1144906</p>
-                      <p className="text-[#a0a0a0] text-sm">Licensed & fully insured</p>
+                      <p className="text-[#a0a0a0] text-sm">General Building</p>
                     </div>
                   </div>
                 </address>
@@ -164,7 +164,7 @@ export default function ContactPage() {
             <div className="lg:col-span-3">
               <div className="bg-[#1a1a1a] rounded-3xl p-8 border border-[#2a2a2a]">
                 {status === "success" ? (
-                  <div className="text-center py-12">
+                  <div role="status" className="text-center py-12">
                     <div className="w-20 h-20 bg-amber-500/10 rounded-full flex items-center justify-center mx-auto mb-5">
                       <svg viewBox="0 0 24 24" className="w-10 h-10 fill-amber-500" aria-hidden="true">
                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
@@ -176,7 +176,7 @@ export default function ContactPage() {
                     </p>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} aria-label="Contact form for Ulloa Construction" noValidate>
+                  <form onSubmit={handleSubmit} aria-label="Contact form for Ulloa Construction">
                     <h2 className="text-2xl font-black text-[#f5f5f5] mb-2">
                       Request a Free Estimate
                     </h2>
@@ -273,7 +273,7 @@ export default function ContactPage() {
                     </div>
 
                     {status === "error" && (
-                      <p className="text-red-400 text-sm mb-4">
+                      <p role="alert" className="text-red-400 text-sm mb-4">
                         Something went wrong. Please try again or call us at (714) 487-1860.
                       </p>
                     )}

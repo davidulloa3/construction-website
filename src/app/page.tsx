@@ -1,92 +1,33 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Areas, Directory, Questions } from "@/components/Design";
+import LeadCaptureForm from "@/components/LeadCaptureForm";
+import ProjectHero from "@/components/ProjectHero";
+import RemodelStory from "@/components/RemodelStory";
 import type { Metadata } from "next";
-import HeroSection from "@/components/HeroSection";
-import TrustBar from "@/components/TrustBar";
-import PainPointsSection from "@/components/PainPointsSection";
-import ServicesGrid from "@/components/ServicesGrid";
-import ZigzagTimeline from "@/components/ZigzagTimeline";
-import AboutSnapshot from "@/components/AboutSnapshot";
-import FeaturedProjects from "@/components/FeaturedProjects";
-import TransformationsSection from "@/components/TransformationsSection";
-import Testimonials from "@/components/Testimonials";
-import ServiceAreaSection from "@/components/ServiceAreaSection";
-import CTABanner from "@/components/CTABanner";
 
 export const metadata: Metadata = {
-  title: "Ulloa Construction | Anaheim & Orange County Remodeling Contractor",
+  title: {
+    absolute: "Orange County Home Remodeling & ADUs | Ulloa Construction",
+  },
   description:
-    "Ulloa Construction. Professional Anaheim remodeling contractor. Kitchens, bathrooms, interior remodeling and room additions in Orange County, CA. CSLB Lic. #1144906. Call (714) 487-1860.",
-  alternates: { canonical: "https://www.ulloa-construction.com" },
+    "Plan a kitchen, bathroom, full-home remodel or ADU with Ulloa Construction in Anaheim. Explore Orange County projects and request a free estimate.",
+  alternates: { canonical: "/" },
 };
-
-const homeFaqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "How much does a kitchen remodel cost in Orange County?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Kitchen remodels in Orange County typically range from $15,000 to $80,000 depending on scope. A budget cosmetic refresh runs $15,000 to $25,000. A mid-range full remodel runs $30,000 to $60,000. High-end custom kitchens can exceed $80,000. Ulloa Construction provides free written estimates for all Orange County kitchen projects.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How much does a bathroom remodel cost in Anaheim?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Bathroom remodel costs in Anaheim and Orange County range from $10,000 for a cosmetic update to $65,000 or more for a full master bathroom overhaul with a walk-in shower, soaking tub, and heated floors. A mid-range full remodel typically runs $18,000 to $35,000. Call (714) 487-1860 for a free estimate.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do I need permits for a remodel in Orange County?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Most remodeling projects in Orange County that involve electrical, plumbing, or structural changes require permits. This includes kitchen remodels, bathroom renovations, room additions, and ADU construction. Ulloa Construction handles all permit applications and city inspections on your behalf so you don't have to navigate the building department yourself.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do I verify a contractor's license in California?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Go to cslb.ca.gov and enter the contractor's CSLB license number. You will see whether the license is active, what work classifications it covers, and whether there are any disciplinary actions on file. Ulloa Construction holds CSLB License #1144906, which is active, in good standing, and verifiable at cslb.ca.gov right now.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can I build an ADU on my Orange County property?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Most single-family properties in Orange County can accommodate at least one ADU under current California law. In addition to a standard ADU up to 1,200 square feet, many properties qualify for a Junior ADU (JADU) up to 500 square feet converted from existing interior space. Ulloa Construction evaluates your specific property and lot during a free initial consultation.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How long does a room addition take in Anaheim or Orange County?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Room addition projects in Orange County typically take 4 to 9 months from initial design through final inspection. Planning and permit processing takes 1 to 3 months, and construction takes 2 to 6 months depending on scope. Ulloa Construction provides a detailed schedule before work begins so you know what to expect at every phase.",
-      },
-    },
-  ],
-};
-
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["LocalBusiness", "Contractor"],
+      "@type": ["LocalBusiness", "GeneralContractor"],
       "@id": "https://www.ulloa-construction.com/#business",
       name: "Ulloa Construction",
       description:
-        "Licensed and insured general contractor serving Anaheim and Orange County, CA. Specializing in kitchen remodeling, bathroom remodeling, interior remodeling, and room additions/ADUs. CSLB Lic. #1144906.",
+        "Licensed general contractor serving Anaheim and Orange County, CA. Specializing in kitchen remodeling, bathroom remodeling, interior remodeling, and room additions/ADUs. CSLB Lic. #1144906.",
       url: "https://www.ulloa-construction.com",
       telephone: "+1-714-487-1860",
       email: "info@ulloa-construction.com",
       priceRange: "$$",
-      image: "https://www.ulloa-construction.com/images/hero.jpg",
+      image: "https://www.ulloa-construction.com/images/gallery-2.jpg",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Anaheim",
@@ -138,21 +79,41 @@ const jsonLd = {
         "@type": "OfferCatalog",
         name: "Remodeling Services",
         itemListElement: [
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Kitchen Remodeling", areaServed: "Orange County, CA" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Bathroom Renovation", areaServed: "Orange County, CA" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Interior Remodeling", areaServed: "Orange County, CA" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Room Additions & ADUs", areaServed: "Orange County, CA" } },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Kitchen Remodeling",
+              areaServed: "Orange County, CA",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Bathroom Renovation",
+              areaServed: "Orange County, CA",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Interior Remodeling",
+              areaServed: "Orange County, CA",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Room Additions & ADUs",
+              areaServed: "Orange County, CA",
+            },
+          },
         ],
       },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        reviewCount: "80",
-        bestRating: "5",
-      },
-      sameAs: [
-        "https://www.yelp.com/biz/ulloa-construction-anaheim",
-      ],
+      sameAs: ["https://www.yelp.com/biz/ulloa-construction-anaheim"],
     },
   ],
 };
@@ -162,23 +123,74 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd).replace(/</g, "\\u003c") }}
-      />
-      <HeroSection />
-      <TrustBar />
-      <PainPointsSection />
-      <ServicesGrid />
-      <ZigzagTimeline />
-      <AboutSnapshot />
-      <FeaturedProjects />
-      <TransformationsSection />
-      <Testimonials />
-      <ServiceAreaSection />
-      <CTABanner />
+      <div className="design">
+        <ProjectHero />
+        <RemodelStory />
+        <Directory />
+        <section className="spread wrap" id="projects">
+          <figure>
+            <Image
+              src="/images/gallery-10.jpg"
+              alt="Geometric trim on a living room feature wall above a wood floor"
+              fill
+              sizes="(max-width:760px) 90vw, 46vw"
+            />
+          </figure>
+          <div>
+            <p className="kicker">Yorba Linda · Living room</p>
+            <h2>A wall with rhythm</h2>
+            <p>
+              The television sits within a field of diagonal trim. Painting the
+              molding and wall in one tone lets the shadows define the pattern,
+              while recessed lights pick up the texture after sunset.
+            </p>
+            <Link className="line" href="/projects">
+              Explore our projects ↗
+            </Link>
+          </div>
+        </section>
+        <Areas
+          cities={jsonLd["@graph"][0].areaServed
+            .slice(1, 9)
+            .map(({ name }) => ({
+              name,
+              href: "/locations/" + name.toLowerCase().replaceAll(" ", "-"),
+            }))}
+        />
+        <Questions
+          items={[
+            [
+              "Where do I start with a remodel?",
+              "Share your city, the rooms you want to change and what is difficult about the current layout. A rough budget and a few photos can help guide the first conversation.",
+            ],
+            [
+              "What affects the cost of a kitchen remodel?",
+              "Keeping plumbing and appliances in place can simplify the work. A new layout, structural changes, custom cabinetry and stone selections can add to the scope. Ask for a written estimate that separates allowances from fixed costs.",
+            ],
+            [
+              "How do I check the contractor license?",
+              "Look up Ulloa Construction under license 1144906 with the California Contractors State License Board. Ask for current insurance documents before work starts.",
+            ],
+          ]}
+        />
+        <section id="estimate" className="inquiry spread wrap">
+          <div>
+            <p className="kicker">Free estimate</p>
+            <h2>Tell us about your home</h2>
+            <p>
+              Share your plans and we’ll follow up to discuss a consultation.
+            </p>
+            <a className="line" href="tel:+17144871860">
+              (714) 487-1860
+            </a>
+          </div>
+          <LeadCaptureForm />
+        </section>
+      </div>
     </>
   );
 }

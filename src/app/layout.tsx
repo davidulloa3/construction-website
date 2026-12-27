@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./design.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StickyMobileBar from "@/components/StickyMobileBar";
@@ -49,11 +50,11 @@ keywords: [
     description:
       "Professional remodeling contractor in Orange County. Kitchens, bathrooms, interiors & additions. CSLB Lic. #1144906. Call (714) 487-1860.",
     images: [
-      { url: "/favicon.png", alt: "Ulloa Construction" },
+
       {
-        url: "/images/hero.jpg",
-        width: 1600,
-        height: 900,
+        url: "/images/gallery-2.jpg",
+        width: 2048,
+        height: 995,
         alt: "Ulloa Construction - Anaheim CA Contractor",
       },
     ],
@@ -64,7 +65,7 @@ keywords: [
     description:
       "Professional remodeling contractor in Orange County. Kitchens, bathrooms, interiors & additions. CSLB Lic. #1144906.",
   },
-  robots: {
+  robots: process.env.VERCEL_ENV==="preview"?{index:false,follow:false}:{
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },

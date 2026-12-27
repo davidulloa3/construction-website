@@ -39,10 +39,10 @@ const servicesFaqJsonLd = {
     },
     {
       "@type": "Question",
-      name: "Is Ulloa Construction licensed and insured in California?",
+      name: "Is Ulloa Construction licensed in California?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Ulloa Construction holds an active CSLB General Contractor license (#1144906) and carries full general liability and workers' compensation insurance on every project. You can verify our license at cslb.ca.gov in about 60 seconds.",
+        text: "Yes. Ulloa Construction holds an active CSLB General Contractor license (#1144906). You can verify our license at cslb.ca.gov in about 60 seconds.",
       },
     },
     {
@@ -173,7 +173,7 @@ export default function ServicesPage() {
             We specialize in the projects that matter most: kitchens, bathrooms, interiors, and additions,
             done with honest pricing, clear communication, and craftsmanship that lasts.
           </p>
-          <p className="text-sm text-amber-400 font-medium mb-8">CSLB Lic. #1144906. Licensed &amp; Insured</p>
+          <p className="text-sm text-amber-400 font-medium mb-8">CSLB Lic. #1144906</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="tel:+17144871860"
@@ -271,7 +271,7 @@ export default function ServicesPage() {
           <p className="text-[#a0a0a0] mb-2">
             Call our team today for a free, no-obligation estimate.
           </p>
-          <p className="text-amber-400 text-sm font-medium mb-8">CSLB Lic. #1144906. Licensed &amp; Insured</p>
+          <p className="text-amber-400 text-sm font-medium mb-8">CSLB Lic. #1144906</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="tel:+17144871860"

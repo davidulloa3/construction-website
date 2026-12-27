@@ -70,7 +70,7 @@ function trustPoints(city: string, ownerLine: string): TrustPoint[] {
   return [
     {
       title: "CSLB Licensed #1144906",
-      desc: "Fully licensed, bonded, and insured with general liability and workers' comp on every job. No unlicensed subs on your property.",
+      desc: "Check license 1144906 with the California Contractors State License Board.",
       iconPath: CHECK_ICON,
     },
     {
@@ -154,7 +154,7 @@ export const cityServiceTemplates: Record<
       },
       {
         q: `Do you serve ${city} for bathroom remodeling?`,
-        a: `Yes. Ulloa Construction remodels bathrooms throughout ${city} and all of Orange County. We are licensed under CSLB #1144906, fully insured, and offer free written estimates. Call (714) 487-1860 to get started.`,
+        a: `Yes. Ulloa Construction remodels bathrooms throughout ${city} and all of Orange County. We are licensed under CSLB #1144906, and offer free written estimates. Call (714) 487-1860 to get started.`,
       },
     ],
   },
@@ -278,7 +278,7 @@ export const cityServiceTemplates: Record<
       },
       {
         q: `Do you serve ${city} for smart home installations?`,
-        a: `Yes. Ulloa Construction installs smart home systems throughout ${city} and all of Orange County. We are licensed under CSLB #1144906, fully insured, and estimates are free. Call (714) 487-1860 to get started.`,
+        a: `Yes. Ulloa Construction installs smart home systems throughout ${city} and all of Orange County. We are licensed under CSLB #1144906, and estimates are free. Call (714) 487-1860 to get started.`,
       },
     ],
   },

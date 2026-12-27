@@ -3,12 +3,24 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {
+    // Serve AVIF (smallest) with WebP fallback; default is WebP-only.
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",
         hostname: "ulloa-construction.com",
       },
     ],
+  },
+  async headers() {
+    return process.env.VERCEL_ENV === "preview"
+      ? [
+          {
+            source: "/:path*",
+            headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+          },
+        ]
+      : [];
   },
   async redirects() {
     return [

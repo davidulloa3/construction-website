@@ -34,11 +34,13 @@ interface Props {
   subheading?: string;
   /** Section background utility class, to preserve each page's alternating rhythm. */
   bg?: string;
+  defaultService?: string;
 }
 
 export default function InlineEstimateForm({
   heading,
   subheading = "Fill out the form and we'll be in touch within 24 hours. No obligation, no pressure.",
+  defaultService = "",
   bg = "bg-[#0f0f0f]",
 }: Props) {
   const [status, setStatus] = useState<Status>("idle");
@@ -89,7 +91,7 @@ export default function InlineEstimateForm({
         </h2>
 
         {status === "succeeded" ? (
-          <div className="mt-6 bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-10 text-center">
+          <div role="status" className="mt-6 bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-10 text-center">
             <div className="flex justify-center mb-5">
               <div className="w-16 h-16 rounded-full bg-green-500/15 border border-green-500/30 flex items-center justify-center">
                 <svg
@@ -124,7 +126,7 @@ export default function InlineEstimateForm({
         ) : (
           <>
             <p className="text-[#a0a0a0] text-center mb-8">{subheading}</p>
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            <form onSubmit={handleSubmit} className="space-y-4">
               {/* Full Name */}
               <div>
                 <label
@@ -175,7 +177,7 @@ export default function InlineEstimateForm({
                   id="inline-service"
                   name="service"
                   required
-                  defaultValue=""
+                  defaultValue={defaultService==="Bathroom Remodeling"?"Bathroom Renovation":defaultService}
                   className="w-full h-12 px-4 bg-[#1a1a1a] border border-[#2a2a2a] focus:border-[#1565c0] rounded-xl text-[#f5f5f5] text-base outline-none transition-colors appearance-none"
                 >
                   <option value="" disabled>
@@ -205,7 +207,7 @@ export default function InlineEstimateForm({
               </div>
 
               {status === "error" && (
-                <p className="text-red-400 text-sm text-center">
+                <p role="alert" className="text-red-400 text-sm text-center">
                   Something went wrong. Please try again or call (714) 487-1860.
                 </p>
               )}
@@ -219,7 +221,7 @@ export default function InlineEstimateForm({
               </button>
 
               <p className="text-center text-xs text-[#606060]">
-                CSLB #1144906 · Licensed &amp; Insured · No spam, ever.
+                CSLB #1144906 · General Building
               </p>
             </form>
           </>

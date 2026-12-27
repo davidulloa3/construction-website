@@ -26,7 +26,7 @@ const stats = [
       </svg>
     ),
     value: "Fully",
-    label: "Licensed & Insured",
+    label: "Licensed",
     sub: "Orange County & surrounding areas",
   },
   {

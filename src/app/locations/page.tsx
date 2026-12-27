@@ -128,7 +128,7 @@ export default function LocationsHubPage() {
             remodeling work we do most in your area.
           </p>
           <p className="text-sm text-amber-400 font-medium mb-8">
-            CSLB Lic. #1144906. Licensed &amp; Insured
+            CSLB Lic. #1144906. Licensed
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a

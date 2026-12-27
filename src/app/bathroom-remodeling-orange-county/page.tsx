@@ -5,7 +5,7 @@ import BathroomLeadForm from "@/components/BathroomLeadForm";
 export const metadata: Metadata = {
   title: "Luxury Bathroom Remodeling in Orange County | Ulloa Construction",
   description:
-    "Transform your outdated bathroom into a beautiful luxury space. Free design consultation + free estimate. Financing available. Licensed & Insured. CSLB #1144906. Serving all of Orange County, CA.",
+    "Transform your outdated bathroom into a beautiful luxury space. Free design consultation + free estimate. Financing available. Licensed. CSLB #1144906. Serving all of Orange County, CA.",
   robots: {
     index: false,
     follow: false,
@@ -35,9 +35,9 @@ const benefits = [
       "M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z",
   },
   {
-    title: "Licensed, Insured & Local to Orange County",
+    title: "Licensed & Local to Orange County",
     description:
-      "Ulloa Construction is CSLB Licensed #1144906 with full general liability and workers&apos; comp insurance. We&apos;ve been serving OC homeowners for years and stand behind every project we complete.",
+      "Ulloa Construction is CSLB Licensed #1144906. We&apos;ve been serving OC homeowners for years and stand behind every project we complete.",
     iconPath:
       "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z",
   },
@@ -67,33 +67,6 @@ const processSteps = [
     title: "Bring Your Bathroom Transformation to Life",
     description:
       "Our licensed crew handles everything from demo through final installation. We keep you updated daily and leave your home clean at the end of every workday.",
-  },
-];
-
-const reviews = [
-  {
-    name: "Susan H.",
-    city: "Fullerton, CA",
-    rating: 5,
-    text: "We were beyond pleased with the work David and his team did on remodeling our entire bathroom!! Their skills, work ethic, communication and quality of work were top notch. We felt confident in the work they were doing and they did not disappoint! The overall experience was exceptional!",
-    project: "Bathroom Renovation",
-    source: "Yelp",
-  },
-  {
-    name: "Allison K.",
-    city: "Tustin, CA",
-    rating: 5,
-    text: "Ulloa Construction has done many projects for us over the past 10 years. David and his team did our full master bathroom and laundry room remodels, and has built beautiful built-ins and custom cabinets. They always do amazing work, are efficient and keep the project area very clean. Their prices are reasonable and they are great to work with!",
-    project: "Bathroom Remodel",
-    source: "Yelp",
-  },
-  {
-    name: "Joel A.",
-    city: "Orange Hills, CA",
-    rating: 5,
-    text: "David remodeled our master bathroom and the results exceeded every expectation. From start to finish, David was fair-priced, super clean, and punctual — qualities that are surprisingly hard to find. There were no surprise charges. Everything was transparent and exactly as discussed.",
-    project: "Bathroom & Kitchen Remodel",
-    source: "Yelp",
   },
 ];
 
@@ -145,11 +118,7 @@ const jsonLd = {
       credentialCategory: "CSLB License",
       serialNumber: "1144906",
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "80",
-    },
+
   },
   areaServed: "Orange County, CA",
   description:
@@ -189,7 +158,7 @@ export default function BathroomRemodelingPage() {
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center animate-fade-in-up">
           <p className="inline-flex items-center gap-2 text-[#1e88e5] text-sm font-semibold tracking-widest uppercase mb-5 bg-[#1565c0]/10 border border-[#1565c0]/20 px-4 py-1.5 rounded-full">
-            CSLB Lic. #1144906 &middot; Licensed &amp; Insured &middot; Financing Available
+            CSLB Lic. #1144906 &middot; Licensed &middot; Financing Available
           </p>
 
           <h1
@@ -230,14 +199,14 @@ export default function BathroomRemodelingPage() {
               <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#1565c0]" aria-hidden="true">
                 <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
               </svg>
-              Licensed &amp; Insured
+              Licensed
             </span>
             <span className="text-[#f5f5f5]/30 hidden sm:block">|</span>
             <span className="flex items-center gap-2">
               <svg viewBox="0 0 24 24" className="w-4 h-4 fill-amber-400" aria-hidden="true">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
               </svg>
-              5-Star Rated (80+ Reviews)
+              Orange County
             </span>
             <span className="text-[#f5f5f5]/30 hidden sm:block">|</span>
             <span className="flex items-center gap-2">
@@ -274,7 +243,7 @@ export default function BathroomRemodelingPage() {
               <p className="text-[#a0a0a0] text-lg leading-relaxed mb-8">
                 Ulloa Construction transforms outdated bathrooms into luxury spaces with beautiful
                 finishes, thoughtful details, and a process built around your vision. We&apos;re local
-                to Orange County, licensed and insured, and we&apos;ll give you a clear estimate before
+                to Orange County, licensed, and we&apos;ll give you a clear estimate before
                 any work begins.
               </p>
 
@@ -284,7 +253,7 @@ export default function BathroomRemodelingPage() {
                   "Detailed written estimate before any work starts",
                   "One licensed crew from demo to final install",
                   "Financing available for qualified homeowners",
-                  "CSLB #1144906 · Full liability & workers&apos; comp insurance",
+                  "CSLB #1144906 · General Building",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <svg
@@ -358,8 +327,8 @@ export default function BathroomRemodelingPage() {
 
           <div className="max-w-3xl mx-auto mb-12">
             <BeforeAfterSlider
-              beforeSrc="/images/IMG_1088.jpg"
-              afterSrc="/images/IMG_1089.jpg"
+              beforeSrc="/images/IMG_1088.webp"
+              afterSrc="/images/IMG_1089.webp"
               beforeAlt="Bathroom before remodel — outdated tile and fixtures in Orange County home"
               afterAlt="Luxury bathroom after remodel by Ulloa Construction in Orange County, CA"
               label="Ulloa Construction — Orange County Bathroom Transformation"
@@ -496,97 +465,6 @@ export default function BathroomRemodelingPage() {
               Start With a Free Consultation
             </a>
           </div>
-        </div>
-      </section>
-
-      {/* ─── 6. REVIEWS ──────────────────────────────────────────────────── */}
-      <section
-        className="py-16 bg-[#1a1a1a]"
-        aria-labelledby="reviews-heading"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <p className="text-amber-400 font-semibold text-sm uppercase tracking-widest mb-3">
-              Real Reviews from Real Clients
-            </p>
-            <h2
-              id="reviews-heading"
-              className="text-3xl sm:text-4xl font-black text-[#f5f5f5] mb-4"
-            >
-              What Orange County Homeowners{" "}
-              <span className="text-[#1e88e5]">Say About Their Bathrooms</span>
-            </h2>
-            <div className="inline-flex items-center gap-3 bg-[#0f0f0f] border border-[#2a2a2a] rounded-full px-6 py-3">
-              <div className="flex gap-0.5" aria-hidden="true">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <svg
-                    key={i}
-                    viewBox="0 0 24 24"
-                    className="w-4 h-4 fill-amber-400"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                  </svg>
-                ))}
-              </div>
-              <span className="text-[#f5f5f5] font-bold text-sm">4.9 stars</span>
-              <span className="text-[#a0a0a0] text-sm">across 80+ reviews</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {reviews.map((review) => (
-              <div
-                key={review.name}
-                className="bg-[#0f0f0f] rounded-2xl p-6 border border-[#2a2a2a]"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <div
-                    className="flex gap-0.5"
-                    role="img"
-                    aria-label={`${review.rating} out of 5 stars`}
-                  >
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <svg
-                        key={i}
-                        viewBox="0 0 24 24"
-                        className={`w-4 h-4 ${i < review.rating ? "fill-amber-400" : "fill-[#2a2a2a]"}`}
-                        aria-hidden="true"
-                      >
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <span className="inline-flex items-center gap-1 bg-[#d32323]/15 text-[#d32323] text-xs font-semibold px-2 py-0.5 rounded-full">
-                    Yelp
-                  </span>
-                </div>
-                <blockquote className="text-[#a0a0a0] text-sm leading-relaxed mb-4">
-                  &ldquo;{review.text}&rdquo;
-                </blockquote>
-                <div className="flex items-center gap-3">
-                  <div
-                    className="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center text-white font-black text-sm flex-shrink-0"
-                    aria-hidden="true"
-                  >
-                    {review.name[0]}
-                  </div>
-                  <div>
-                    <cite className="not-italic font-bold text-[#f5f5f5] text-sm block">
-                      {review.name}
-                    </cite>
-                    <span className="text-[#a0a0a0] text-xs">
-                      {review.city} &middot; {review.project}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <p className="text-center text-[#a0a0a0] mt-8 text-sm">
-            Serving homeowners throughout Orange County, from Anaheim to San Clemente.
-          </p>
         </div>
       </section>
 

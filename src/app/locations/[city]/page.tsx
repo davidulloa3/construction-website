@@ -309,8 +309,7 @@ export default async function LocationPage({ params }: Props) {
             <span className="text-amber-500">{location.name}</span>
           </h2>
           <p className="text-[#a0a0a0] mb-10">
-            All work is performed by our licensed crew. CSLB #1144906, fully
-            insured, and based in Orange County.
+            Ulloa Construction is based in Anaheim, Orange County. CSLB #1144906.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {allServiceSlugs.map((slug) => (
@@ -354,13 +353,13 @@ export default async function LocationPage({ params }: Props) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
-                title: "20+ Years Experience",
-                desc: `Two decades serving ${location.name} and Orange County homeowners with proven craftsmanship.`,
+                title: "Local project planning",
+                desc: `Serving ${location.name} and Orange County homeowners with proven craftsmanship.`,
                 path: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z",
               },
               {
                 title: "CSLB Licensed #1144906",
-                desc: "Full general liability and workers' compensation on every project. No unlicensed subs.",
+                desc: "Check license 1144906 with the California Contractors State License Board.",
                 path: "M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z",
               },
               {

@@ -1,10 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const values = [
   {
-    title: "CSLB Licensed #1144906 and Fully Insured",
+    title: "CSLB Licensed #1144906",
     description:
-      "Our California contractor license and full insurance are on file and ready to verify. You are protected on every job, from demo day to final walkthrough.",
+      "Verify our General Building license with the California Contractors State License Board.",
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5 fill-amber-500" aria-hidden="true">
         <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
@@ -55,12 +56,12 @@ export default function AboutSnapshot() {
           {/* Left: Image */}
           <div className="relative">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/images/gallery-5.jpg"
                 alt="Professional Ulloa Construction crew working on home renovation in Anaheim, Orange County California"
-                className="w-full h-full object-cover"
-                loading="lazy"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
               />
               {/* Overlay badge */}
               <div className="absolute bottom-6 left-6 bg-[#1a1a1a]/95 backdrop-blur-sm rounded-xl px-4 py-3 shadow-lg border border-[#2a2a2a]">

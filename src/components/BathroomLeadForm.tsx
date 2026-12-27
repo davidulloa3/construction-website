@@ -70,7 +70,7 @@ export default function BathroomLeadForm() {
 
   if (status === "succeeded") {
     return (
-      <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-10 text-center">
+      <div role="status" className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-10 text-center">
         <div className="flex justify-center mb-5">
           <div className="w-16 h-16 rounded-full bg-green-500/15 border border-green-500/30 flex items-center justify-center">
             <svg viewBox="0 0 24 24" className="w-8 h-8 fill-green-400" aria-hidden="true">
@@ -98,7 +98,7 @@ export default function BathroomLeadForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-4">
       {/* Full Name */}
       <div>
         <label htmlFor="bath-name" className="block text-sm font-semibold text-[#f5f5f5] mb-1.5">
@@ -228,7 +228,7 @@ export default function BathroomLeadForm() {
       </div>
 
       {status === "error" && (
-        <p className="text-red-400 text-sm text-center">
+        <p role="alert" className="text-red-400 text-sm text-center">
           Something went wrong. Please try again or call (714) 487-1860.
         </p>
       )}
@@ -242,7 +242,7 @@ export default function BathroomLeadForm() {
       </button>
 
       <p className="text-center text-xs text-[#606060]">
-        CSLB #1144906 · Licensed &amp; Insured · No spam, ever.
+        CSLB #1144906 · General Building
       </p>
     </form>
   );

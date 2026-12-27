@@ -3,10 +3,11 @@ import Link from "next/link";
 import logoSrc from "../../public/favicon.png";
 
 const services = [
-  "Kitchen Remodeling",
-  "Bathroom Remodeling",
-  "Interior Remodeling",
-  "Room Additions & ADUs",
+  ["Kitchen Remodeling","kitchen-remodeling"],
+  ["Bathroom Remodeling","bathroom-remodeling"],
+  ["Full-home Remodeling","interior-remodeling"],
+  ["Room Additions","room-additions"],
+  ["ADU Construction","adu-construction"],
 ];
 
 const allCities: { name: string; slug?: string }[] = [
@@ -156,10 +157,10 @@ export default function Footer() {
               Our Services
             </h3>
             <ul className="space-y-2" role="list">
-              {services.map((svc) => (
+              {services.map(([svc,slug]) => (
                 <li key={svc}>
                   <Link
-                    href="/services"
+                    href={"/services/"+slug}
                     className="text-sm hover:text-amber-400 transition-colors"
                   >
                     {svc}
@@ -180,9 +181,8 @@ export default function Footer() {
                 <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
               </svg>
               <div>
-                <p className="text-[#f5f5f5] font-bold text-sm">CSLB License #1144906</p>
-                <p className="text-[#a0a0a0] text-xs mt-0.5">General Contractor B · Fully Insured</p>
-                <p className="text-[#a0a0a0] text-xs">Workers&apos; Comp Included</p>
+                <p className="text-[#f5f5f5] font-bold text-sm"><a className="underline" href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=1144906">CSLB License #1144906</a></p>
+                <p className="text-[#a0a0a0] text-xs mt-0.5">General Contractor B</p>
               </div>
             </div>
             <a
@@ -238,7 +238,7 @@ export default function Footer() {
       <div className="border-t border-[#2a2a2a] bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-[#a0a0a0]">
-            © {new Date().getFullYear()} Ulloa Construction. All rights reserved. CSLB Lic. #1144906. Licensed &amp; Insured.
+            © {new Date().getFullYear()} Ulloa Construction. All rights reserved. CSLB Lic. #1144906.
           </p>
           <p className="text-xs text-[#a0a0a0]">
             Serving Orange County & surrounding areas

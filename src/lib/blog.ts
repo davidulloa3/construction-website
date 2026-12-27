@@ -60,13 +60,13 @@ const posts: BlogPost[] = [
 
 <h2>Why a Licensed Contractor Beats DIY for the Electrical Side</h2>
 <p>I am all for homeowners doing the easy stuff themselves. Bulbs, plugs, battery cameras, app setup, go for it and save the money. But the second a project involves opening a wall, adding a circuit, dealing with a missing neutral wire, or touching your panel, that is where a licensed contractor earns their keep.</p>
-<p>We are licensed under CSLB #1144906, we pull the permits, and the work is inspected and insured. That matters if something ever goes wrong, and it matters at resale when a buyer's inspector starts asking questions. Bad electrical work is not just a redo, it is a fire risk. It is genuinely not the place to save a few hundred dollars.</p>
+<p>We are licensed under CSLB #1144906, we pull the permits, and the work is inspected. That matters if something ever goes wrong, and it matters at resale when a buyer's inspector starts asking questions. Bad electrical work is not just a redo, it is a fire risk. It is genuinely not the place to save a few hundred dollars.</p>
 <p>The smartest move most homeowners make is timing. If you are already planning a remodel, that is the moment to wire for everything at once, while the walls are open and the electrician is already on site. You can see all of our <a href="/services" style="color:#1e88e5;">construction and remodeling services</a> and how smart home work fits into a larger project.</p>
 
 <h2>Ready to Upgrade Your Orange County Home?</h2>
 <p>If you are thinking about smart lighting, a new thermostat, a real camera setup, or wiring your whole home to work as one system, we can walk your house, tell you honestly what is worth doing, and give you a written estimate with no pressure.</p>
 <p>We are based in Anaheim and work throughout all of Orange County. <a href="/contact" style="color:#1e88e5;">Contact us for a free estimate</a> or call and text us at <a href="tel:+17144871860" style="color:#1e88e5;">(714) 487-1860</a>.</p>
-<p>CSLB Lic. #1144906. Licensed and Insured.</p>
+<p>CSLB Lic. #1144906.</p>
 `,
   },
   {
@@ -148,8 +148,8 @@ const posts: BlogPost[] = [
 <h2>How to Get an Accurate Number for Your Anaheim Bathroom</h2>
 <p>The only way to get a real number for your specific bathroom is to have a contractor walk the space. Photos are helpful but they don't show what is behind the walls, the condition of the subfloor, or the specific square footage involved.</p>
 <p>At Ulloa Construction, we offer free in-home estimates across Anaheim and all of Orange County. We will walk through the scope with you, talk through your options at different price points, and give you a written estimate. No pressure, no obligation.</p>
-<p>We are based in Anaheim and have completed <a href="/services/bathroom-remodeling" style="color:#1e88e5;">bathroom remodeling projects</a> throughout the city and across Orange County for over 20 years. Call or text us at <a href="tel:+17144871860" style="color:#1e88e5;">(714) 487-1860</a> or <a href="/contact" style="color:#1e88e5;">fill out our online form</a>.</p>
-<p>CSLB Lic. #1144906. Licensed and Insured.</p>
+<p>We are based in Anaheim and have completed <a href="/services/bathroom-remodeling" style="color:#1e88e5;">bathroom remodeling projects</a> throughout the city and across Orange County. Call or text us at <a href="tel:+17144871860" style="color:#1e88e5;">(714) 487-1860</a> or <a href="/contact" style="color:#1e88e5;">fill out our online form</a>.</p>
+<p>CSLB Lic. #1144906.</p>
 `,
   },
   {
@@ -270,7 +270,7 @@ const posts: BlogPost[] = [
 <p>For most Orange County homeowners, the answer is yes. ADUs provide genuine flexibility: housing for family members, rental income, a private office or studio, or a future option to downsize while renting out the main home. In an Orange County real estate market where moving up is prohibitively expensive, an ADU is often the most cost-effective way to add living space or income without giving up your current home and mortgage.</p>
 <p>If you are thinking about building an ADU in Anaheim or anywhere in Orange County, <a href="/contact" style="color:#1e88e5;">contact Ulloa Construction</a> for a free consultation. We will review your property, walk through what you can build, and give you a realistic picture of cost and timeline.</p>
 <p>Call or text us at <a href="tel:+17144871860" style="color:#1e88e5;">(714) 487-1860</a>. We are based in Anaheim and build ADUs throughout Orange County.</p>
-<p>CSLB Lic. #1144906. Licensed and Insured.</p>
+<p>CSLB Lic. #1144906.</p>
 `,
   },
   {
@@ -425,7 +425,7 @@ const posts: BlogPost[] = [
 <p>If you are planning an ADU in Anaheim or anywhere in Orange County, Ulloa Construction is here to help.</p>
 <p><a href="/contact" style="color:#1e88e5;">Contact us today</a> for a free consultation and let us talk about what you want to build.</p>
 <p>Call or text us at <a href="tel:+17144871860" style="color:#1e88e5;">(714) 487-1860</a>. We are based in Anaheim and work throughout all of Orange County.</p>
-<p>CSLB Lic. #1144906. Licensed and Insured.</p>
+<p>CSLB Lic. #1144906.</p>
 `,
   },
   {
@@ -496,7 +496,7 @@ const posts: BlogPost[] = [
 <p>The only way to get a real number is to have a contractor walk the space. Photos help but they do not show what is behind the walls, the condition of existing plumbing, or the exact square footage involved.</p>
 <p>At Ulloa Construction we offer free in-home estimates across all of Orange County. We will walk through the scope with you, talk through your options at different price points, and give you a written estimate with no pressure and no obligation.</p>
 <p>Call or text us at <a href="tel:+17144871860" style="color:#1e88e5;">(714) 487-1860</a> or fill out the form on our contact page. We are based in Anaheim and work throughout all of OC, from Huntington Beach to Irvine to San Clemente.</p>
-<p>CSLB Lic. #1144906. Licensed and Insured.</p>
+<p>CSLB Lic. #1144906.</p>
 `,
   },
   {
@@ -528,7 +528,7 @@ const posts: BlogPost[] = [
 
 <h2>What Drives Kitchen Remodel Costs in Southern California?</h2>
 <ul>
-  <li><strong>Labor costs:</strong> Southern California labor rates are higher than the national average. Licensed, insured contractors in OC typically charge $85–$150/hour for skilled trades.</li>
+  <li><strong>Labor costs:</strong> Southern California labor rates are higher than the national average. Licensed contractors in OC typically charge $85–$150/hour for skilled trades.</li>
   <li><strong>Permits:</strong> Most kitchen remodels in Anaheim require permits for electrical, plumbing, and structural work. Plan for $500–$2,500 in permit fees.</li>
   <li><strong>Material choices:</strong> Quartz countertops popular in SoCal run $70–$150 per square foot installed. Custom cabinetry can be 3–5x the cost of stock options.</li>
   <li><strong>Scope creep:</strong> Older Anaheim homes (1950s–1970s) often reveal outdated electrical panels, cast iron plumbing, or asbestos drywall that must be addressed during a remodel.</li>
@@ -783,7 +783,7 @@ const posts: BlogPost[] = [
 <p>Most significant home improvement work in Orange County requires permits. Your contractor should identify permit requirements upfront and include permit costs in the proposal. Never agree to skip permits to save money — the cost of retroactive permitting or corrective work far exceeds the original permit fees.</p>
 
 <h2>Why Orange County Homeowners Trust Ulloa Construction</h2>
-<p>Ulloa Construction (CSLB #1144906) has served Anaheim and Orange County homeowners for over 20 years. We provide detailed written proposals, pull all required permits, use only licensed and insured subcontractors, and tie payment milestones to project completion — never to a calendar date. We're happy to provide references for any comparable project we've completed.</p>
+<p>Ulloa Construction (CSLB #1144906) has served Anaheim and Orange County homeowners. We provide detailed written proposals, pull all required permits, use only licensed subcontractors, and tie payment milestones to project completion — never to a calendar date. We're happy to provide references for any comparable project we've completed.</p>
 <p>If you're starting a kitchen remodel, bathroom renovation, room addition, or any other home improvement project in Orange County, we'd welcome the opportunity to be one of your three bids. Contact us for a free, no-pressure estimate.</p>
 `,
   },

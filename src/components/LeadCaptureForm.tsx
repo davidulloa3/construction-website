@@ -38,7 +38,7 @@ export default function LeadCaptureForm() {
 
   if (status === "succeeded") {
     return (
-      <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-10 text-center">
+      <div role="status" className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-10 text-center">
         <div className="flex justify-center mb-5">
           <div className="w-16 h-16 rounded-full bg-green-500/15 border border-green-500/30 flex items-center justify-center">
             <svg viewBox="0 0 24 24" className="w-8 h-8 fill-green-400" aria-hidden="true">
@@ -66,14 +66,14 @@ export default function LeadCaptureForm() {
   }
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="space-y-4" noValidate>
+    <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
       {/* Full Name */}
       <div>
         <label htmlFor="lead-name" className="block text-sm font-semibold text-[#f5f5f5] mb-1.5">
           Full Name <span className="text-[#1565c0]">*</span>
         </label>
         <input
-          id="lead-name"
+          id="lead-name" autoComplete="name"
           type="text"
           name="name"
           required
@@ -88,7 +88,7 @@ export default function LeadCaptureForm() {
           Phone Number <span className="text-[#1565c0]">*</span>
         </label>
         <input
-          id="lead-phone"
+          id="lead-phone" autoComplete="tel"
           type="tel"
           name="phone"
           required
@@ -103,7 +103,7 @@ export default function LeadCaptureForm() {
           Email Address <span className="text-[#1565c0]">*</span>
         </label>
         <input
-          id="lead-email"
+          id="lead-email" autoComplete="email"
           type="email"
           name="email"
           required
@@ -136,7 +136,8 @@ export default function LeadCaptureForm() {
           <option>Siding</option>
           <option>Room Addition</option>
           <option>New Construction</option>
-          <option>Interior Remodeling</option>
+          <option value="Interior Remodeling">Full-home Remodeling</option>
+          <option>ADU Construction</option>
         </select>
       </div>
 
@@ -175,7 +176,7 @@ export default function LeadCaptureForm() {
       </div>
 
       {status === "error" && (
-        <p className="text-red-400 text-sm text-center">
+        <p role="alert" className="text-red-400 text-sm text-center">
           Something went wrong. Please try again or call (714) 487-1860.
         </p>
       )}
@@ -189,7 +190,7 @@ export default function LeadCaptureForm() {
       </button>
 
       <p className="text-center text-xs text-[#606060]">
-        CSLB #1144906 · Licensed & Insured · No spam, ever.
+        CSLB #1144906 · General Building
       </p>
     </form>
   );

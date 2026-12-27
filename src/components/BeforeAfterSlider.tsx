@@ -84,6 +84,8 @@ export default function BeforeAfterSlider({
           alt={beforeAlt}
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
           draggable={false}
+          loading="lazy"
+          decoding="async"
         />
 
         {/* After image — clipped by position */}
@@ -96,6 +98,8 @@ export default function BeforeAfterSlider({
             src={afterSrc}
             alt={afterAlt}
             draggable={false}
+            loading="lazy"
+            decoding="async"
             style={{
               position: "absolute",
               inset: 0,

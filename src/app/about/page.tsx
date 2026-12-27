@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 
 const values = [
   {
-    title: "CSLB Licensed #1144906 and Fully Insured",
+    title: "CSLB Licensed #1144906",
     description:
-      "Our California contractor license and full insurance are verifiable on cslb.ca.gov right now. You are covered on every job, from demo day to final inspection.",
+      "Verify our General Building license with the California Contractors State License Board.",
   },
   {
     title: "Clean, Respectful Crews",
@@ -47,7 +47,7 @@ export default function AboutPage() {
                 Orange County&apos;s Trusted
                 <span className="text-amber-400"> Remodeling Contractor</span>
               </h1>
-              <p className="text-amber-400 text-sm font-medium mb-6">CSLB Lic. #1144906. Licensed &amp; Insured.</p>
+              <p className="text-amber-400 text-sm font-medium mb-6">CSLB Lic. #1144906.</p>
               <p className="text-xl text-[#a0a0a0] leading-relaxed">
                 Ulloa Construction is a locally-owned remodeling company built on honest
                 pricing, reliable communication, and craftsmanship that holds up over time.
@@ -74,7 +74,7 @@ export default function AboutPage() {
             {[
               { label: "CSLB License", value: "#1144906", icon: "M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" },
               { label: "General Contractor", value: "Class B", icon: "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z" },
-              { label: "Fully Insured", value: "Liability + Workers' Comp", icon: "M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" },
+              { label: "Classification", value: "B – General Building", icon: "M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" },
             ].map((cred) => (
               <div key={cred.label} className="flex items-start gap-3 bg-[#0f0f0f] border border-[#2a2a2a] rounded-xl p-4">
                 <svg viewBox="0 0 24 24" className="w-5 h-5 fill-amber-500 flex-shrink-0 mt-0.5" aria-hidden="true">
@@ -159,7 +159,7 @@ export default function AboutPage() {
           <h2 id="stats-heading" className="sr-only">Ulloa Construction by the numbers</h2>
           <dl className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
             {[
-              { value: "CSLB #1144906", label: "Licensed & Insured" },
+              { value: "CSLB #1144906", label: "Licensed" },
               { value: "5-Star", label: "Yelp Reviews" },
               { value: "4", label: "Core Specialties" },
               { value: "100%", label: "Satisfaction Guaranteed" },

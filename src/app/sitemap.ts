@@ -6,43 +6,42 @@ import { getService, serviceSlugList } from "@/lib/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.ulloa-construction.com";
-  const lastModified = new Date();
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified, changeFrequency: "weekly", priority: 1 },
+    { url: baseUrl, changeFrequency: "weekly", priority: 1 },
     {
       url: `${baseUrl}/services`,
-      lastModified,
+
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/locations`,
-      lastModified,
+
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified,
+
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/projects`,
-      lastModified,
+
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified,
+
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified,
+
       changeFrequency: "weekly",
       priority: 0.8,
     },
@@ -54,14 +53,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((slug) => !getService(slug)?.canonicalSlug)
     .map((slug) => ({
       url: `${baseUrl}/services/${slug}`,
-      lastModified,
+
       changeFrequency: "monthly" as const,
       priority: 0.8,
     }));
 
   const locationPages: MetadataRoute.Sitemap = locationSlugList.map((city) => ({
     url: `${baseUrl}/locations/${city}`,
-    lastModified,
+
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
@@ -69,7 +68,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const cityServicePages: MetadataRoute.Sitemap = cityServiceParams().map(
     ({ city, service }) => ({
       url: `${baseUrl}/locations/${city}/${service}`,
-      lastModified,
+
       changeFrequency: "monthly" as const,
       priority: 0.8,
     }),
@@ -77,7 +76,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogPages: MetadataRoute.Sitemap = blogSlugList.map((slug) => ({
     url: `${baseUrl}/blog/${slug}`,
-    lastModified,
+
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));

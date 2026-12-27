@@ -3,22 +3,22 @@ import BeforeAfterSlider from "./BeforeAfterSlider";
 const transformations = [
   {
     label: "Kitchen",
-    beforeSrc: "/images/948faca5-dc3e-439f-94ed-5275d9ba7f87.png",
-    afterSrc: "/images/IMG_0671.png",
+    beforeSrc: "/images/948faca5-dc3e-439f-94ed-5275d9ba7f87.webp",
+    afterSrc: "/images/IMG_0671.webp",
     beforeAlt: "Outdated kitchen before Ulloa Construction remodel in Anaheim CA",
     afterAlt: "Modern luxury kitchen remodel completed by Ulloa Construction in Orange County CA",
   },
   {
     label: "Bathroom",
-    beforeSrc: "/images/IMG_1088.jpg",
-    afterSrc: "/images/IMG_1089.jpg",
+    beforeSrc: "/images/IMG_1088.webp",
+    afterSrc: "/images/IMG_1089.webp",
     beforeAlt: "Dated bathroom before renovation by Ulloa Construction in Orange County CA",
     afterAlt: "Spa-style bathroom renovation completed by Ulloa Construction in Orange Hills CA",
   },
   {
     label: "Laundry Room",
-    beforeSrc: "/images/IMG_1091.jpg",
-    afterSrc: "/images/IMG_1090.jpg",
+    beforeSrc: "/images/IMG_1091.webp",
+    afterSrc: "/images/IMG_1090.webp",
     beforeAlt: "Interior space before remodel by Ulloa Construction in Orange County CA",
     afterAlt: "Modern interior remodel completed by Ulloa Construction in Anaheim CA",
   },
