@@ -118,7 +118,7 @@ export default function LocationsHubPage() {
             id="locations-hub-heading"
             className="text-5xl sm:text-6xl font-black text-[#f5f5f5] mb-6"
           >
-            Serving All of
+            Home Remodeling Across
             <span className="text-amber-400"> Orange County, CA</span>
           </h1>
           <p className="text-xl text-[#a0a0a0] max-w-3xl mx-auto mb-4">

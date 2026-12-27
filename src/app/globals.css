@@ -9,7 +9,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: ui-monospace, monospace;
   --color-amber-400: #1e88e5;
   --color-amber-500: #1565c0;
   --color-amber-600: #1e88e5;

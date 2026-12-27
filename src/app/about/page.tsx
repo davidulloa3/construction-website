@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "About Our Anaheim General Contracting Company",
   description:
     "Learn about Ulloa Construction, a licensed Orange County remodeling contractor specializing in kitchens, bathrooms, interior remodeling, and additions. CSLB Lic. #1144906. Honest pricing. Clear communication.",
   alternates: {
@@ -24,10 +24,10 @@ const values = [
   {
     title: "Clear, Upfront Pricing",
     description:
-      "No buried costs, no allowances that inflate mid-project. You get a written scope before work starts. What we quote is what you pay, unless the scope changes.",
+      "No buried costs, no allowances that inflate mid-project. You get a written scope before work starts. Ask how changes to the scope affect pricing.",
   },
   {
-    title: "Direct Owner Communication",
+    title: "Project Communication",
     description:
       "You work directly with a project manager throughout your job, not a dispatcher. Questions get answered by someone who actually knows the status of your project.",
   },
@@ -44,7 +44,7 @@ export default function AboutPage() {
             <div>
               <p className="text-amber-400 font-semibold text-sm uppercase tracking-widest mb-4">Our Story</p>
               <h1 id="about-page-heading" className="text-5xl sm:text-6xl font-black text-[#f5f5f5] mb-4">
-                Orange County&apos;s Trusted
+                Orange County
                 <span className="text-amber-400"> Remodeling Contractor</span>
               </h1>
               <p className="text-amber-400 text-sm font-medium mb-6">CSLB Lic. #1144906.</p>
@@ -160,9 +160,9 @@ export default function AboutPage() {
           <dl className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
             {[
               { value: "CSLB #1144906", label: "Licensed" },
-              { value: "5-Star", label: "Yelp Reviews" },
+              { value: "Anaheim", label: "Home base" },
               { value: "4", label: "Core Specialties" },
-              { value: "100%", label: "Satisfaction Guaranteed" },
+              { value: "34", label: "Orange County cities" },
             ].map((stat) => (
               <div key={stat.label}>
                 <dt className="sr-only">{stat.label}</dt>
@@ -183,7 +183,7 @@ export default function AboutPage() {
             Ready to Get Started?
           </h2>
           <p className="text-[#a0a0a0] mb-8 text-lg">
-            Call or fill out the form online. We will get back to you within 24 hours to discuss your project.
+            Call or fill out the form online. We will get back to you to discuss your project.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a

@@ -1,3 +1,4 @@
+import { Breadcrumbs, businessId } from "./SearchContext";
 import Image from "next/image";
 import Link from "next/link";
 import type { ServiceData } from "@/lib/services";
@@ -6,7 +7,13 @@ import InlineEstimateForm from "./InlineEstimateForm";
 export const studios = [
   {
     slug: "kitchen-remodeling",
-    name: "Kitchen remodeling",
+    name: "Kitchen Remodeling",
+    guide: "kitchen-remodel-cost-orange-county",
+    project: "anaheim-kitchen",
+    description:
+      "Plan kitchen remodeling in Orange County with Ulloa Construction. Compare layouts, cabinetry, lighting and countertop options and request a written estimate.",
+    timing:
+      "Cabinet delivery often sets the start date. Final countertop measurements follow cabinet installation, so allow time for fabrication before the sink and backsplash go in.",
     photo: "gallery-1.jpg",
     alt: "A white kitchen island facing a cooktop and wall ovens",
     intro:
@@ -20,7 +27,13 @@ export const studios = [
   },
   {
     slug: "bathroom-remodeling",
-    name: "Bathroom remodeling",
+    name: "Bathroom Remodeling",
+    guide: "bathroom-remodel-cost-orange-county",
+    project: "irvine-bathroom",
+    description:
+      "Plan a bathroom remodel in Orange County. Explore walk-in showers, waterproofing, tile and vanities with Ulloa Construction in Anaheim.",
+    timing:
+      "Allow time for rough plumbing, waterproofing and tile installation before measuring for glass. If this is your only bathroom, arrange alternate access before demolition.",
     photo: "gallery-3.jpg",
     alt: "Wood double vanity with vessel sinks and a tiled wet area",
     intro:
@@ -34,7 +47,13 @@ export const studios = [
   },
   {
     slug: "interior-remodeling",
-    name: "Full-home remodeling",
+    name: "Full-Home Remodeling",
+    guide: "home-addition-vs-moving-orange-county",
+    project: "yorba-linda-interior",
+    description:
+      "Coordinate an Orange County full-home remodel with Ulloa Construction. Plan room layouts, flooring, lighting and construction phases around your household.",
+    timing:
+      "Moving walls and updating shared utilities affects several rooms at once. A room-by-room schedule should show when bathrooms, cooking facilities and entrances will be available.",
     photo: "gallery-8.jpg",
     alt: "Kitchen and dining area connected by matching white millwork",
     intro:
@@ -48,7 +67,13 @@ export const studios = [
   },
   {
     slug: "adu-construction",
-    name: "ADU construction",
+    name: "ADU Construction",
+    guide: "adu-cost-orange-county-2026",
+    project: "anaheim-interior",
+    description:
+      "Explore ADU construction in Orange County with Ulloa Construction. Compare garage conversions and detached homes, site access, utility routes and costs.",
+    timing:
+      "Separate design and city review from the construction schedule. A long utility run or a garage foundation that needs work can change both the budget and the order of work.",
     photo: "gallery-6.jpg",
     alt: "Built-in shelving with individual lights in a narrow alcove",
     intro:
@@ -170,7 +195,7 @@ export function Primary({
     url,
     areaServed: "Orange County, CA",
     provider: {
-      "@id": "https://www.ulloa-construction.com/#business",
+      "@id": businessId,
       "@type": "GeneralContractor",
       name: "Ulloa Construction",
       telephone: "+17144871860",
@@ -182,10 +207,18 @@ export function Primary({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
+      <Breadcrumbs
+        trail={[
+          ["Services", "/services"],
+          [s.name, "/services/" + s.slug],
+        ]}
+      />
       <section className="spread wrap opening">
         <div>
-          <p className="kicker">Orange County, CA</p>
-          <h1>{s.name}</h1>
+          <p className="kicker">Ulloa Construction · CSLB #1144906</p>
+          <h1>
+            {s.name} <em>in Orange County, CA</em>
+          </h1>
           <p>{s.intro}</p>
           <a href="#estimate" className="solid">
             Request a free estimate ↗
@@ -213,12 +246,15 @@ export function Primary({
           </p>
           <h2>{s.detail}</h2>
           <p>{s.example}</p>
-          <Link className="line" href="/projects">
-            View the portfolio ↗
+          <Link className="line" href={"/projects#" + s.project}>
+            {s.slug === "adu-construction"
+              ? "See the interior reference"
+              : "Explore a related project"}{" "}
+            ↗
           </Link>
         </div>
         <div>
-          <h3>Scope options</h3>
+          <h2 className="scope-title">Scope options</h2>
           <ul>
             {service.included.map((item) => (
               <li key={item}>{item}</li>
@@ -226,10 +262,24 @@ export function Primary({
           </ul>
         </div>
       </section>
+      <div className="guides reading">
+        <Link href={"/blog/" + s.guide}>
+          {s.slug === "interior-remodeling"
+            ? "Compare adding space and moving"
+            : "Read the cost guide"}{" "}
+          ↗
+        </Link>
+        <Link href="/#process">How our remodeling process works</Link>
+      </div>
       <Areas cities={cities} />
       <Questions
         items={[
           [s.question, s.answer],
+          ["What affects the project timeline?", s.timing],
+          [
+            "When should I ask about permits?",
+            "Before committing to a layout or ordering materials, take the proposed scope to your city’s building department. Confirm which drawings, reviews and inspections apply and who will coordinate them.",
+          ],
           ...(service.faqs ?? [])
             .filter(({ q }) =>
               /countertop|waterproofing|tile options|verify a contractor|typically include|handle the ADU permit/i.test(
@@ -250,7 +300,7 @@ export function Primary({
             "Plan your " +
             (s.slug === "adu-construction"
               ? "ADU"
-              : s.name.replace(" remodeling", " remodel"))
+              : s.name.toLowerCase().replace(" remodeling", " remodel"))
           }
           subheading="Tell us your city and what you have in mind, or call (714) 487-1860."
         />

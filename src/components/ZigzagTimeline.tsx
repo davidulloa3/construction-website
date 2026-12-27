@@ -96,7 +96,7 @@ export default function ZigzagTimeline() {
           <h2 id="zigzag-timeline-heading" className="text-4xl sm:text-5xl font-black text-[#f5f5f5]">
             Simple Steps.
             <br />
-            <span className="text-[#1565c0]">No Surprises.</span>
+            <span className="text-[#1565c0]">Step by Step.</span>
           </h2>
         </div>
 

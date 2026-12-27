@@ -51,7 +51,7 @@ export const services: ServiceData[] = [
     beforeImage: "/images/948faca5-dc3e-439f-94ed-5275d9ba7f87.webp",
     afterImage: "/images/IMG_0671.webp",
     intro:
-      "Your kitchen is the most-used room in your home, and a thoughtful remodel changes everything about how your family lives. Ulloa Construction has delivered hundreds of kitchen renovations across Orange County, from open-concept conversions in Anaheim Hills to custom cabinet builds in Irvine, with honest pricing and no subcontractor runaround. We coordinate every trade, pull all required permits, and provide a detailed written scope before any work begins. Every kitchen we build is backed by CSLB License #1144906.",
+      "Your kitchen is the most-used room in your home, and a thoughtful remodel changes everything about how your family lives. Ulloa Construction provides kitchen remodeling across Orange County. We coordinate every trade, pull all required permits, and provide a detailed written scope before any work begins. Every kitchen we build is backed by CSLB License #1144906.",
     included: [
       "Full layout reconfiguration and open-concept wall removal",
       "Custom and semi-custom cabinet design, fabrication, and installation",

@@ -1,3 +1,11 @@
+import Testimonials from "@/components/Testimonials";
+import {
+  Approach,
+  Credentials,
+  HomeNeeds,
+  Process,
+} from "@/components/HomeSections";
+import { googleProfile } from "@/components/SearchContext";
 import Image from "next/image";
 import Link from "next/link";
 import { Areas, Directory, Questions } from "@/components/Design";
@@ -8,7 +16,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Orange County Home Remodeling & ADUs | Ulloa Construction",
+    absolute:
+      "Orange County General Contractor & Home Remodeling | Ulloa Construction",
   },
   description:
     "Plan a kitchen, bathroom, full-home remodel or ADU with Ulloa Construction in Anaheim. Explore Orange County projects and request a free estimate.",
@@ -18,7 +27,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["LocalBusiness", "GeneralContractor"],
+      "@type": ["Organization", "LocalBusiness", "GeneralContractor"],
       "@id": "https://www.ulloa-construction.com/#business",
       name: "Ulloa Construction",
       description:
@@ -26,7 +35,7 @@ const jsonLd = {
       url: "https://www.ulloa-construction.com",
       telephone: "+1-714-487-1860",
       email: "info@ulloa-construction.com",
-      priceRange: "$$",
+
       image: "https://www.ulloa-construction.com/images/gallery-2.jpg",
       address: {
         "@type": "PostalAddress",
@@ -37,7 +46,7 @@ const jsonLd = {
       hasCredential: {
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "CSLB License",
-        serialNumber: "1144906",
+        identifier: "1144906",
       },
       areaServed: [
         { "@type": "City", name: "Aliso Viejo" },
@@ -113,7 +122,7 @@ const jsonLd = {
           },
         ],
       },
-      sameAs: ["https://www.yelp.com/biz/ulloa-construction-anaheim"],
+      sameAs: [googleProfile],
     },
   ],
 };
@@ -130,7 +139,9 @@ export default function HomePage() {
       <div className="design">
         <ProjectHero />
         <RemodelStory />
+        <Credentials />
         <Directory />
+        <HomeNeeds />
         <section className="spread wrap" id="projects">
           <figure>
             <Image
@@ -141,18 +152,21 @@ export default function HomePage() {
             />
           </figure>
           <div>
-            <p className="kicker">Yorba Linda · Living room</p>
-            <h2>A wall with rhythm</h2>
+            <p className="kicker">Featured project · Yorba Linda</p>
+            <h2>A living room accent wall</h2>
             <p>
               The television sits within a field of diagonal trim. Painting the
               molding and wall in one tone lets the shadows define the pattern,
               while recessed lights pick up the texture after sunset.
             </p>
-            <Link className="line" href="/projects">
+            <Link className="line" href="/projects#yorba-linda-interior">
               Explore our projects ↗
             </Link>
           </div>
         </section>
+        <Process />
+        <Approach />
+        <Testimonials />
         <Areas
           cities={jsonLd["@graph"][0].areaServed
             .slice(1, 9)

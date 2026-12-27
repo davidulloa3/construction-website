@@ -79,7 +79,7 @@ export default function BathroomLeadForm() {
           </div>
         </div>
         <h3 className="text-2xl font-black text-[#f5f5f5] mb-3">
-          You&apos;re all set — we&apos;ll reach out within 24 hours.
+          You&apos;re all set — we&apos;ll reach out.
         </h3>
         <p className="text-[#a0a0a0] mb-6">
           For faster service, call us directly at (714) 487-1860

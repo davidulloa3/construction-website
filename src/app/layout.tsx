@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import "./design.css";
 import Navbar from "@/components/Navbar";
@@ -12,18 +12,12 @@ const geistSans = Geist({
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.ulloa-construction.com"),
   title: {
     default:
       "Ulloa Construction | Anaheim & Orange County Remodeling Contractor",
-    template: "%s | Ulloa Construction - Orange County Remodeling",
+    template: "%s | Ulloa Construction",
   },
   description:
     "Ulloa Construction. Professional remodeling contractor in Anaheim and Orange County, CA. Kitchens, bathrooms, interior remodeling, and room additions. CSLB Lic. #1144906. Call (714) 487-1860.",
@@ -87,7 +81,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} h-full antialiased`}
     >
       <head>
         {/*

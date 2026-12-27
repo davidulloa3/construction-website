@@ -1,3 +1,4 @@
+import {Breadcrumbs,businessId} from "@/components/SearchContext";
 import {Primary,studios} from "@/components/Design";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -23,13 +24,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) return {};
   const studio=studios.find(s=>s.slug===slug);
   if(studio){
-    const title=studio.name+" in Orange County | Ulloa Construction";
-    return {title:{absolute:title},description:studio.intro,alternates:{canonical:"/services/"+slug},openGraph:{title,description:studio.intro,url:"/services/"+slug,images:[{url:"/images/"+studio.photo,alt:studio.alt}]}};
+    const title=studio.name+" in Orange County, CA | Ulloa Construction";
+    return {title:{absolute:title},description:studio.description,alternates:{canonical:"/services/"+slug},openGraph:{title,description:studio.description,url:"/services/"+slug,images:[{url:"/images/"+studio.photo,alt:studio.alt}]}};
   }
   return {
     title: service.titleTag
       ? { absolute: service.titleTag }
-      : `${service.name} in Anaheim CA | Ulloa Construction`,
+      : `${service.name} in Anaheim, CA`,
     description: service.metaDescription,
     alternates: {
       canonical: `https://www.ulloa-construction.com/services/${service.canonicalSlug ?? slug}`,
@@ -49,8 +50,8 @@ const valueCards = [
     iconPath: "M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z",
   },
   {
-    title: "Seismic Code Specialists",
-    description: "All work meets California seismic requirements. This is critical for Orange County remodels and additions.",
+    title: "Planning structural changes",
+    description: "Discuss engineering, permit review and inspection milestones before opening or moving walls.",
     iconPath: "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z",
   },
 ];
@@ -88,13 +89,13 @@ export default async function ServiceSlugPage({ params }: Props) {
     "@type": "Service",
     name: service.name,
     provider: {
-      "@type": "LocalBusiness",
+      "@type": "GeneralContractor","@id":businessId,
       name: "Ulloa Construction",
       telephone: "+1-714-487-1860",
       hasCredential: {
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "CSLB License",
-        serialNumber: "1144906",
+        identifier: "1144906",
       },
     },
     areaServed: "Orange County, CA",
@@ -118,7 +119,7 @@ export default async function ServiceSlugPage({ params }: Props) {
     : null;
 
   return (
-    <div className="pt-16">
+    <div style={{paddingTop:"var(--bar)"}}><Breadcrumbs trail={[["Services","/services"],[service.name,"/services/"+slug]]}/>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c") }}

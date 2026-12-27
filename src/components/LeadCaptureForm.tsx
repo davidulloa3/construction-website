@@ -47,7 +47,7 @@ export default function LeadCaptureForm() {
           </div>
         </div>
         <h3 className="text-2xl font-black text-[#f5f5f5] mb-3">
-          Thank you! We&apos;ll be in touch within 24 hours.
+          Thank you! We&apos;ll be in touch.
         </h3>
         <p className="text-[#a0a0a0] mb-6">
           For urgent requests call us directly at (714) 487-1860

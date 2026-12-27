@@ -18,7 +18,7 @@ const servicesFaqJsonLd = {
       name: "How much does a kitchen remodel cost in Orange County?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Kitchen remodel costs in Orange County range from $15,000 for a cosmetic update to $80,000 or more for a full custom kitchen. A mid-range full remodel with new cabinetry, quartz countertops, and updated appliances typically runs $30,000 to $60,000. We provide free written estimates with itemized line items.",
+        text: "The scope determines the cost. Cabinet quantity, plumbing and electrical changes, layout and countertop material can make two kitchens of the same size very different to price.",
       },
     },
     {
@@ -26,7 +26,7 @@ const servicesFaqJsonLd = {
       name: "Do you pull permits for remodeling projects in Anaheim?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, Ulloa Construction handles all permit applications and city inspections for every project that requires permits in Anaheim and throughout Orange County. We never ask you to pull your own permits. Permit costs are included in our project proposals so there are no surprises.",
+        text: "Yes. We coordinate permits and inspections for work that needs them. Confirm scope, fees and responsibilities in the written proposal.",
       },
     },
     {
@@ -57,7 +57,7 @@ const servicesFaqJsonLd = {
 };
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Orange County Remodeling Services",
   description:
     "Ulloa Construction specializes in kitchen remodeling, bathroom remodeling, interior remodeling, and room additions/ADUs throughout Orange County, CA. CSLB Lic. #1144906. Call (714) 487-1860.",
   alternates: {
@@ -76,7 +76,7 @@ const services: Array<{
 }> = [
   {
     title: "Kitchen Remodeling",
-    slug: "kitchen",
+    slug: "kitchen",href:"/services/kitchen-remodeling",cta:"Learn more",
     description:
       "A kitchen remodel changes how your family actually uses the space every day. We handle layout changes, cabinets, countertops, backsplashes, lighting, and flooring. Every decision is built around how you live, not what looks good in a catalog.",
     details: [
@@ -91,7 +91,7 @@ const services: Array<{
   },
   {
     title: "Bathroom Remodeling",
-    slug: "bathroom",
+    slug: "bathroom",href:"/services/bathroom-remodeling",cta:"Learn more",
     description:
       "Your bathroom should feel calm and clean, not cramped and outdated. We build walk-in showers, handle the tile work, install vanities, and take care of waterproofing and ventilation. Built to last, not just to look good on day one.",
     details: [
@@ -106,7 +106,7 @@ const services: Array<{
   },
   {
     title: "Interior Remodeling",
-    slug: "interior",
+    slug: "interior",href:"/services/interior-remodeling",cta:"Learn more",
     description:
       "Sometimes it is not one room. It is the whole interior that needs to feel like it belongs together. We handle flooring, doors, trim, paint, lighting, and wall changes. Clean work environment, consistent progress updates throughout.",
     details: [
@@ -121,7 +121,7 @@ const services: Array<{
   },
   {
     title: "Room Additions & ADUs",
-    slug: "additions",
+    slug: "additions",href:"/services/room-additions",cta:"Learn more",
     description:
       "Need more space but love where you live? We handle permits, planning, and construction for room additions, garage conversions, and ADUs that match your existing home. One contractor, one contract, no coordination headaches.",
     details: [
@@ -256,12 +256,14 @@ export default function ServicesPage() {
                     </svg>
                   </Link>
                 </div>
+                {service.slug==="additions"&&<Link href="/services/adu-construction" className="underline">Explore ADU construction</Link>}
               </article>
             ))}
           </div>
         </div>
       </section>
 
+      <section className="max-w-3xl mx-auto py-14 px-6"><h2 className="text-3xl mb-6">Remodeling questions</h2>{servicesFaqJsonLd.mainEntity.map(({name,acceptedAnswer})=><details key={name} className="py-4 border-b border-neutral-700"><summary className="cursor-pointer">{name}</summary><p className="mt-4">{acceptedAnswer.text}</p></details>)}</section>
       {/* CTA */}
       <section className="bg-[#0f0f0f] py-16 border-t border-[#2a2a2a]" aria-label="Call to action">
         <div className="max-w-3xl mx-auto px-4 text-center">

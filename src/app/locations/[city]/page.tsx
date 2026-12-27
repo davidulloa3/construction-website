@@ -1,3 +1,6 @@
+import {projects,projectId} from "@/lib/portfolio";
+import Image from "next/image";
+import {Breadcrumbs,businessId} from "@/components/SearchContext";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -44,14 +47,14 @@ export default async function LocationPage({ params }: Props) {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "GeneralContractor","@id":businessId,
     name: "Ulloa Construction",
     telephone: "+1-714-487-1860",
     url: "https://www.ulloa-construction.com",
     hasCredential: {
       "@type": "EducationalOccupationalCredential",
       credentialCategory: "CSLB License",
-      serialNumber: "1144906",
+      identifier: "1144906",
     },
     areaServed: {
       "@type": "City",
@@ -67,11 +70,11 @@ export default async function LocationPage({ params }: Props) {
       addressRegion: "CA",
       addressCountry: "US",
     },
-    priceRange: "$$",
+
   };
 
   return (
-    <div className="pt-16">
+    <div style={{paddingTop:"var(--bar)"}}><Breadcrumbs trail={[["Service areas","/locations"],[location.name,"/locations/"+city]]}/>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -83,11 +86,12 @@ export default async function LocationPage({ params }: Props) {
         aria-labelledby="location-hero-heading"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
+          fill sizes="100vw"
           src="/images/hero.jpg"
-          alt={`General contractor work in ${location.name}, CA by Ulloa Construction`}
+          alt="Wood vanity and stone wall in a remodeled bathroom"
           className="absolute inset-0 w-full h-full object-cover opacity-40"
-          fetchPriority="high"
+          preload
         />
         <div className="absolute inset-0 hero-overlay" aria-hidden="true" />
         <div
@@ -103,7 +107,7 @@ export default async function LocationPage({ params }: Props) {
             id="location-hero-heading"
             className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#f5f5f5] leading-tight mb-6"
           >
-            General Contractor in
+            General Contractor in{" "}
             <br />
             <span className="text-amber-400">{location.name}, CA</span>
           </h1>
@@ -139,6 +143,7 @@ export default async function LocationPage({ params }: Props) {
           <p className="text-[#a0a0a0] text-lg leading-relaxed">
             {location.para2}
           </p>
+          <div className="local-links">{projects.filter(p=>p.city===city).map(p=><Link key={p.title} href={"/projects#"+projectId(p)}>{p.title} · {p.location} ↗</Link>)}</div>
           {location.localIntro && (
             <p className="text-[#a0a0a0] text-lg leading-relaxed">
               {location.localIntro}
@@ -193,13 +198,11 @@ export default async function LocationPage({ params }: Props) {
               id="recent-work-heading"
               className="text-3xl font-black text-[#f5f5f5] mb-3"
             >
-              Recent Work Near You in{" "}
+              Remodeling ideas for{" "}
               <span className="text-amber-500">{location.name}</span>
             </h2>
             <p className="text-[#a0a0a0] mb-10">
-              A sampling of the project types we handle most often in{" "}
-              {location.name}. Every home is different, but these give you a
-              sense of the scope.
+              Consider these example scopes when planning your own project.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {location.recentWork.map((project) => {
@@ -354,7 +357,7 @@ export default async function LocationPage({ params }: Props) {
             {[
               {
                 title: "Local project planning",
-                desc: `Serving ${location.name} and Orange County homeowners with proven craftsmanship.`,
+                desc: `Serving ${location.name} and Orange County homeowners with written scopes and estimates.`,
                 path: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z",
               },
               {
@@ -363,8 +366,8 @@ export default async function LocationPage({ params }: Props) {
                 path: "M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z",
               },
               {
-                title: "Seismic Code Specialists",
-                desc: "All work meets California seismic requirements. This is critical for Orange County remodels and additions.",
+                title: "Structural planning",
+                desc: "Before removing walls, discuss load paths, engineering and inspection requirements.",
                 path: "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z",
               },
             ].map((card) => (

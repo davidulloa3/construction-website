@@ -671,6 +671,174 @@ footer a:hover {
 /* Reserve the scrolling space before hydration so distant images stay lazy. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .track[data-live="false"]:not([data-failed="true"]) {
-    min-height: 215svh;
+    min-height: 265svh;
+  }
+  @media (max-width: 760px) {
+    .track[data-live="false"]:not([data-failed="true"]) {
+      min-height: 215svh;
+    }
+  }
+}
+.feature picture,
+.feature picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.feature h1 {
+  font-size: clamp(53px, 5.9vw, 114px);
+}
+.opening h1 em {
+  display: block;
+  font-size: 0.57em;
+  letter-spacing: -0.035em;
+  margin-top: 10px;
+  color: #63482f;
+}
+.muted {
+  background: #eeeae1;
+}
+.credentials,
+.crumb,
+.sequence,
+.reviews {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+}
+.credentials {
+  padding: 30px var(--pad);
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.credentials a,
+.reviews summary,
+.crumb a,
+.reading a,
+.local-links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.crumb {
+  padding: 18px var(--pad);
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 6px 14px;
+  font-size: 13px;
+}
+.crumb a:after {
+  content: "/";
+  display: inline-block;
+  margin-left: 14px;
+  opacity: 0.65;
+}
+.sequence,
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 44px;
+  gap: 3vw;
+}
+.sequence li,
+.reviews figure {
+  border-top: 1px solid var(--hair);
+  padding-top: 24px;
+}
+.sequence span,
+.reviews figcaption {
+  font-size: 13px;
+  color: var(--bronze);
+}
+.sequence h3 {
+  margin: 22px 0 14px;
+}
+.sequence p,
+.reviews details blockquote {
+  font:
+    400 16px / 1.7 var(--font-sans),
+    sans-serif;
+  color: #534f47;
+}
+.reviews {
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+}
+.reviews blockquote {
+  font: 400 clamp(22px, 1.7vw, 34px) / 1.35 var(--serif);
+  margin-bottom: 18px;
+}
+.reviews summary {
+  cursor: pointer;
+  font-size: 14px;
+  margin: 14px 0;
+}
+.reading,
+.local-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.local-links {
+  color: #eee;
+}
+.design .reading {
+  margin-top: 20px;
+}
+@media (max-width: 1023px) {
+  .sequence,
+  .reviews {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+@media (max-width: 760px) {
+  .feature h1 {
+    font-size: clamp(30px, 9vw, 58px);
+  }
+  .credentials {
+    display: grid;
+    gap: 10px;
+  }
+  .sequence,
+  .reviews {
+    grid-template-columns: 1fr;
+  }
+  .sequence li {
+    padding-left: 42px;
+    position: relative;
+  }
+  .sequence li span {
+    position: absolute;
+    left: 0;
+    top: 29px;
+  }
+  .sequence h3 {
+    margin-top: 0;
+  }
+  .opening h1 {
+    font-size: clamp(38px, 10.5vw, 68px);
+  }
+}
+.design .scope-title {
+  font-size: clamp(28px, 2.5vw, 46px);
+}
+.guides {
+  padding: 0 var(--pad) 48px;
+}
+.design .opening {
+  padding-top: 2vw;
+}
+.crumb {
+  border-bottom: 1px solid #8885;
+}
+.crumb span {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .design .opening {
+    padding-top: 32px;
   }
 }

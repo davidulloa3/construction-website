@@ -439,13 +439,13 @@ export const locations: LocationData[] = [
     name: "Anaheim",
     county: "Orange County",
     para1:
-      "Anaheim is Ulloa Construction's home base. We've completed hundreds of projects across Anaheim Hills, the Platinum Triangle, and established neighborhoods near downtown. From kitchen remodels in the hillside estates of Anaheim Hills to full interior renovations in Canyon Terrace and Viewpointe, we know Anaheim's housing stock, its permit process, and what works for local homeowners. Our crew is on-site throughout Orange County daily, with Anaheim as our most familiar territory.",
+      "Ulloa Construction is based in Anaheim. We plan kitchen, bathroom and full-home remodels, room additions and accessory dwelling units across the city.",
     para2:
-      "Anaheim homes range from post-war ranch houses in West Anaheim to custom hillside builds in the 92807 zip code. We've remodeled across all of them. We understand the seismic zone requirements, the City of Anaheim building department's inspection schedule, and the aesthetic preferences of OC homeowners who want modern, durable results without over-designed gimmicks. Call (714) 487-1860 to talk through your project with the owner directly.",
+      "For a West Anaheim ranch, start by comparing the current kitchen footprint with a layout that opens toward the living room. In Anaheim Hills, check stair and driveway access before committing to oversized windows or a single-piece stone island.",
     callout: "Serving Anaheim, Anaheim Hills, and all surrounding Orange County communities.",
     serviceCtaHtml: `Anaheim homeowners most often reach us for <a href="/services/kitchen-remodeling" style="color:#1e88e5;">kitchen remodeling</a>, <a href="/services/bathroom-remodeling" style="color:#1e88e5;">bathroom remodeling</a>, and <a href="/services/room-additions" style="color:#1e88e5;">room additions and ADU construction</a>. Every project includes full permit handling and a detailed written estimate before any work begins.`,
     localIntro:
-      "Anaheim is where Ulloa Construction started, and it is still the city we know best. Our shop and crew are based right here, so when an Anaheim homeowner calls, we can be at the property quickly to take a look, and we already know the local inspectors and how the City of Anaheim permit counter works. That home base advantage shows up in the little things: fewer delays, faster answers, and a crew that is never more than a short drive away if something comes up mid-project. Anaheim's housing is genuinely all over the map, from the older bungalows and postwar ranch homes near the Colony historic district and downtown, to the 1970s and 80s tract neighborhoods in the flats, to the newer custom builds and hillside estates up in Anaheim Hills. We have remodeled in all of them, so we walk in already understanding how your home was put together and what it takes to bring it up to date. Whatever the project, you are hiring a local contractor, not a company driving in from two counties over.",
+      "Bring any plans for earlier additions to the first meeting. Comparing them with today’s floor plan helps identify questions for the City of Anaheim before a new layout is priced.",
     recentWork: [
       {
         title: "Kitchen Remodels in the Anaheim Flats",
@@ -494,7 +494,7 @@ export const locations: LocationData[] = [
     name: "Irvine",
     county: "Orange County",
     para1:
-      "Irvine homeowners expect a high standard of quality, precision, and professionalism. Ulloa Construction delivers exactly that. We've completed kitchen remodels in Quail Hill and Turtle Ridge, luxury bathroom renovations in Shady Canyon and Portola Springs, and whole-home interior overhauls in Northwood, Woodbridge, and Orchard Hills. Irvine's master-planned communities often have HOA design review requirements, and our team is experienced in preparing submittal packages and coordinating approvals before any work begins.",
+      "In Irvine communities such as Woodbridge and Northwood, exterior changes can affect the order of a remodel. If a range hood needs a new vent or a bath needs a new window, check association requirements before selecting the equipment.",
     para2:
       "From high-end material selections to clean job-site practices that protect Irvine's manicured streets and common areas, we operate at the level Irvine projects demand. Ulloa Construction is licensed under CSLB #1144906, and serves Irvine. Call (714) 487-1860 to speak with the owner about your Irvine remodeling project.",
     callout: "Serving Irvine and nearby South OC communities including Laguna Hills, Lake Forest, Mission Viejo, Aliso Viejo, and Laguna Niguel.",
@@ -505,7 +505,7 @@ export const locations: LocationData[] = [
     name: "Huntington Beach",
     county: "Orange County",
     para1:
-      "Huntington Beach homes face unique challenges: coastal salt air, moisture infiltration, and the particular humidity that comes with living near the Pacific. Ulloa Construction has extensive experience remodeling and building in Surf City — from bathroom renovations with proper waterproofing and marine-grade fixtures to new roofing and siding installations that stand up to coastal weather. We've worked in Old Town HB, Huntington Harbour, and the master-planned communities around Seacliff and Sunset Beach.",
+      "From Old Town Huntington Beach to Huntington Harbour, exposure varies even within a neighborhood. Note where salt spray reaches metal fixtures, and compare the manufacturer’s finish and maintenance guidance before ordering exterior hardware.",
     para2:
       "Coastal construction in Huntington Beach requires attention to corrosion-resistant fasteners, moisture barriers, and material selection that performs in a marine environment. Our CSLB-licensed crew (#1144906) understands these requirements and specifies accordingly. Whether you need a full kitchen remodel near the beach or a room addition that takes advantage of ocean views, we handle every detail from permit to final walkthrough.",
     callout: "Serving Huntington Beach, Sunset Beach, Huntington Harbour, and surrounding coastal OC communities.",
@@ -531,12 +531,12 @@ export const locations: LocationData[] = [
     para2:
       "Mission Viejo homes range from late 1960s tract homes to custom builds in the hills, and our crew has the experience to work across the full spectrum. Whether you're updating a primary bathroom with a walk-in shower and new tile or undertaking a whole-home interior remodel, Ulloa Construction provides the licensed general contracting services to handle it all under one contract. We hold CSLB License #1144906, and serve Mission Viejo and nearby communities including Laguna Hills, Lake Forest, Aliso Viejo, and Rancho Santa Margarita.",
     callout: "Serving Mission Viejo and all surrounding South Orange County communities.",
-    serviceCtaHtml: `Mission Viejo homeowners frequently ask us about <a href="/services/kitchen-remodeling" style="color:#1e88e5;">kitchen remodeling</a>, <a href="/services/bathroom-remodeling" style="color:#1e88e5;">bathroom renovations</a>, and <a href="/services/adu-construction" style="color:#1e88e5;">ADU construction</a>. We manage HOA design review and the City of Mission Viejo permit process as part of every project.`,
+    serviceCtaHtml: `Mission Viejo homeowners frequently ask us about <a href="/services/kitchen-remodeling" style="color:#1e88e5;">kitchen remodeling</a>, <a href="/services/bathroom-remodeling" style="color:#1e88e5;">bathroom renovations</a>, and <a href="/services/adu-construction" style="color:#1e88e5;">ADU construction</a>. We manage HOA design review and the City of Mission Viejo permit process when required.`,
     recentWork: [
       {
         title: "Kitchen Remodel on Vicenza Court",
         scope:
-          "A full kitchen remodel in Mission Viejo where we prepared the HOA architectural review (ARC) submittal package and carried it through approval before starting, the standard first step for work in the city's HOA communities.",
+          "For a Mission Viejo kitchen remodel, collect drawings and finish specifications for association review if your proposed work requires it.",
         serviceSlug: "kitchen-remodeling",
       },
     ],
@@ -546,7 +546,7 @@ export const locations: LocationData[] = [
     name: "Laguna Niguel",
     county: "Orange County",
     para1:
-      "Laguna Niguel sits at the heart of South Orange County, a city of rolling hills, upscale neighborhoods, and proximity to both the coast and the freeway corridor that serves South OC. Ulloa Construction works throughout Laguna Niguel on kitchen remodels, bathroom renovations, flooring installations, and room additions for homeowners who expect a high standard of quality and professional communication throughout the project. We've completed work in Crown Valley, Bear Brand, and the master-planned communities that define this part of OC.",
+      "In Laguna Niguel hillside neighborhoods such as Crown Valley and Bear Brand, floor levels and access can shape the sequence of work. Map how materials will enter and which rooms can stay usable during a kitchen or bathroom remodel.",
     para2:
       "Laguna Niguel's building department and local HOAs have specific design requirements, and our team is experienced in navigating both. We prepare complete permit packages, coordinate HOA submittals when required, and maintain clean job sites throughout the project. Ulloa Construction holds CSLB License #1144906 and also serves nearby Aliso Viejo, Mission Viejo, Dana Point, and Laguna Beach as part of our South OC service area.",
     callout: "Serving Laguna Niguel and all surrounding South Orange County communities.",
@@ -581,7 +581,7 @@ export const locations: LocationData[] = [
     para1:
       "San Juan Capistrano is one of California's most historically significant cities, home to the famous mission, a thriving equestrian community, and a mix of historic adobe homes, modern custom builds, and established residential neighborhoods. Ulloa Construction works throughout San Juan Capistrano on kitchen and bathroom remodels, interior renovations, ADU construction, and room additions. We bring the same standard of craftsmanship to every project, whether it's a cosmetic kitchen update or a comprehensive whole-home renovation.",
     para2:
-      "San Juan Capistrano's older housing stock and historic district considerations require a contractor experienced in working with existing structures that may have specific permit or preservation requirements. Our team is knowledgeable about the city's building process and coordinates all inspections in-house. Ulloa Construction holds CSLB License #1144906 and serves San Juan Capistrano alongside nearby Dana Point, San Clemente, Laguna Niguel, and Mission Viejo.",
+      "San Juan Capistrano's older housing stock and historic district considerations require a contractor experienced in working with existing structures that may have specific permit or preservation requirements. Our team is knowledgeable about the city's building process and coordinates inspections. Ulloa Construction holds CSLB License #1144906 and serves San Juan Capistrano alongside nearby Dana Point, San Clemente, Laguna Niguel, and Mission Viejo.",
     callout: "Serving San Juan Capistrano and all surrounding South Orange County communities.",
     serviceCtaHtml: `San Juan Capistrano homeowners frequently work with us on <a href="/services/kitchen-remodeling" style="color:#1e88e5;">kitchen remodeling</a>, <a href="/services/bathroom-remodeling" style="color:#1e88e5;">bathroom renovations</a>, and <a href="/services/adu-construction" style="color:#1e88e5;">ADU construction</a>. We are experienced with the city's historic district considerations and building permit requirements.`,
   },
@@ -623,7 +623,7 @@ export const locations: LocationData[] = [
     name: "Costa Mesa",
     county: "Orange County",
     para1:
-      "Costa Mesa sits at the heart of central Orange County, a city with an eclectic character that includes the South Coast Plaza shopping district, the Eastside neighborhood of craftsman and mid-century homes, and Mesa Verde's well-maintained suburban streets. Ulloa Construction serves Costa Mesa homeowners in zip codes 92626, 92627, and 92628 with kitchen remodels, bathroom renovations, flooring installations, ADU additions, and full interior renovations. We've worked in the historic Eastside as well as the newer developments closer to the 405 and 73 freeways.",
+      "A compact Eastside kitchen and a Mesa Verde ranch may need different solutions. In Costa Mesa, we compare cabinet storage and appliance clearance with the space a new island or a wider opening would require.",
     para2:
       "Costa Mesa's diverse housing stock — from 1940s bungalows on the Eastside to 1970s tract homes in Mesa Verde and contemporary builds near Segerstrom Center — means every project requires a contractor experienced across multiple construction eras. Ulloa Construction holds CSLB License #1144906, and works seamlessly through Costa Mesa's building and permit process. We also serve nearby Newport Beach, Huntington Beach, Irvine, and Santa Ana.",
     callout: "Serving Costa Mesa and all surrounding central Orange County communities.",
@@ -770,12 +770,12 @@ export const locations: LocationData[] = [
     para2:
       "Rancho Santa Margarita homes built in the late 1980s and early 1990s are entering their prime renovation window — kitchens and baths that are functionally sound but aesthetically dated, and interiors that benefit from updated flooring, lighting, and modern finishes. Our team holds CSLB License #1144906 and is experienced coordinating with Rancho Santa Margarita's HOA design review process. We serve RSM alongside neighboring Mission Viejo, Coto de Caza, Laguna Hills, and Aliso Viejo.",
     callout: "Serving Rancho Santa Margarita and all surrounding South Orange County communities.",
-    serviceCtaHtml: `Rancho Santa Margarita homeowners most often contact us for <a href="/services/kitchen-remodeling" style="color:#1e88e5;">kitchen remodeling</a>, <a href="/services/bathroom-remodeling" style="color:#1e88e5;">bathroom renovations</a>, and <a href="/services/interior-remodeling" style="color:#1e88e5;">interior remodeling</a>. RSM's late 80s and early 90s homes are entering their prime renovation window, and we coordinate HOA design review as part of every project.`,
+    serviceCtaHtml: `Rancho Santa Margarita homeowners most often contact us for <a href="/services/kitchen-remodeling" style="color:#1e88e5;">kitchen remodeling</a>, <a href="/services/bathroom-remodeling" style="color:#1e88e5;">bathroom renovations</a>, and <a href="/services/interior-remodeling" style="color:#1e88e5;">interior remodeling</a>. RSM's late 80s and early 90s homes are entering their prime renovation window, and we coordinate HOA design review when required.`,
     recentWork: [
       {
         title: "Water Damage Restoration & Remodel in Cetrino",
         scope:
-          "A water-damage restoration and remodel for a home in the Cetrino neighborhood of Rancho Santa Margarita, repairing the affected areas and rebuilding them back better than before, coordinated through the community's HOA architectural review.",
+          "For a water-damaged room in Cetrino, identify the moisture source and agree on the repair scope before selecting replacement finishes. Check association procedures for shared walls.",
       },
     ],
   },

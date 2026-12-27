@@ -66,7 +66,7 @@ const PHONE_ICON =
   "M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z";
 
 /** Shared trust points, worded per service but consistent in substance. */
-function trustPoints(city: string, ownerLine: string): TrustPoint[] {
+function trustPoints(city: string): TrustPoint[] {
   return [
     {
       title: "CSLB Licensed #1144906",
@@ -75,17 +75,17 @@ function trustPoints(city: string, ownerLine: string): TrustPoint[] {
     },
     {
       title: "Upfront, Written Pricing",
-      desc: `You get a detailed written estimate before any work starts in ${city}. No surprise charges and no vague allowances halfway through.`,
+      desc: `You get a detailed written estimate before any work starts in ${city}.`,
       iconPath: DOC_ICON,
     },
     {
-      title: "Talk Straight to the Owner",
-      desc: ownerLine,
+      title: "Discuss your scope",
+      desc: "Call (714) 487-1860 to discuss access, the rooms involved and your preferred start date.",
       iconPath: PHONE_ICON,
     },
     {
       title: "Clean, Respectful Crews",
-      desc: `We protect your floors, contain the dust, and leave your ${city} home tidy at the end of every day. Same crew start to finish.`,
+      desc: `We protect your floors, contain the dust, and leave your ${city} home tidy at the end of every day.`,
       iconPath: CLOCK_ICON,
     },
   ];
@@ -111,7 +111,7 @@ export const cityServiceTemplates: Record<
       },
       {
         title: "Custom Tile Work",
-        desc: "Floor-to-ceiling tile, mosaic accents, and heated floors installed by hand. Straight grout lines and proper substrate prep so nothing cracks down the road.",
+        desc: "Floor-to-ceiling tile, mosaic accents, and heated floors installed by hand. Straight grout lines and proper substrate prep to help reduce cracking.",
       },
       {
         title: "Vanity & Sink Upgrades",
@@ -123,7 +123,7 @@ export const cityServiceTemplates: Record<
       },
       {
         title: "Waterproofing",
-        desc: "Multi-layer waterproofing behind the tile so moisture never reaches the framing. This is the step cheap remodels skip, and it is the one that matters most.",
+        desc: "Multi-layer waterproofing behind the tile so moisture is less likely to reach the framing. This is the step cheap remodels skip, and it is the one that matters most.",
       },
       {
         title: "Flooring",
@@ -131,26 +131,23 @@ export const cityServiceTemplates: Record<
       },
       {
         title: "Lighting & Ventilation",
-        desc: "Recessed and vanity lighting plus properly sized exhaust fans to clear humidity and keep mold out for good.",
+        desc: "Recessed and vanity lighting plus properly sized exhaust fans to clear humidity and manage moisture.",
       },
     ],
     trustPoints: (city) =>
-      trustPoints(
-        city,
-        `The person who prices your ${city} bathroom is the person running the job. Call (714) 487-1860 and reach the owner directly, not a call center.`,
-      ),
+      trustPoints(city),
     faqs: (city) => [
       {
         q: `How much does a bathroom remodel cost in ${city}?`,
-        a: `Most bathroom remodels in ${city} run between $12,000 and $35,000. A straightforward hall-bath refresh with new tile, vanity, and fixtures lands at the lower end, while a large primary bath with a curbless shower, double vanity, and premium finishes runs higher. We give you a detailed written estimate up front so you know exactly where your budget goes before any demo begins.`,
+        a: `Moving drains, rebuilding a shower and changing ventilation usually add more work than replacing a vanity. Ask for separate material allowances and labor costs based on your current layout.`,
       },
       {
         q: `Do I need a permit for a bathroom remodel in ${city}?`,
-        a: `A cosmetic refresh (paint, vanity swap, new fixtures in the same spots) usually does not need a permit. Once you move plumbing, alter the layout, convert a tub to a shower, or touch electrical, ${city} requires a permit. We pull the permits and handle inspections for you so the work is documented and code-compliant.`,
+        a: `Confirm the scope with the ${city} building department before demolition. Flag plumbing changes, new electrical work, ventilation and any change to the shower footprint.`,
       },
       {
         q: "How long does a bathroom renovation take?",
-        a: "A typical full bathroom remodel takes two to four weeks on site once demo starts, depending on tile scope, fixture lead times, and inspection scheduling. We give you a realistic timeline before we begin and keep the same crew on your project start to finish so it stays on track.",
+        a: `A full bathroom remodel typically takes several weeks on site. Fixture delivery, waterproofing, inspections and glass fabrication can change the completion date.`,
       },
       {
         q: `Do you serve ${city} for bathroom remodeling?`,
@@ -199,26 +196,23 @@ export const cityServiceTemplates: Record<
       },
     ],
     trustPoints: (city) =>
-      trustPoints(
-        city,
-        `Your ${city} kitchen is priced and managed by the owner, not handed off. Call (714) 487-1860 and talk directly to the person accountable for the work.`,
-      ),
+      trustPoints(city),
     faqs: (city) => [
       {
         q: `How much does a kitchen remodel cost in ${city}?`,
-        a: `Kitchen remodels in ${city} typically range from $30,000 to $90,000 and up. A cabinet-and-counter refresh with existing layout sits at the lower end, while a full gut with a new layout, custom cabinetry, and stone counters runs higher. We break the numbers out in a written estimate so you can see exactly what drives the cost.`,
+        a: `Cabinet quantity, appliance changes and stone fabrication drive cost. Compare a plan that keeps existing connections with one that moves the sink, range or walls.`,
       },
       {
         q: `How long does a kitchen renovation take in ${city}?`,
-        a: `Most ${city} kitchen remodels take six to ten weeks on site. Cabinet fabrication and countertop templating drive the schedule, so we order early and sequence the trades to keep things moving. You get a week-by-week timeline before we start.`,
+        a: `Plan for several weeks of construction plus ordering time. Confirm cabinet delivery before scheduling demolition. Countertop templating and fabrication follow cabinet installation.`,
       },
       {
         q: `Do kitchen remodels require permits in ${city}?`,
-        a: `If you are only swapping cabinets and counters in the same layout, often no permit is needed. Once you move plumbing or gas, add or relocate electrical circuits, or take down a wall, ${city} requires permits. We pull them and coordinate every inspection as part of the job.`,
+        a: `Check with the ${city} building department before construction. Identify any wall removal, plumbing or gas relocation, new circuits and exterior vent changes on the proposed plan.`,
       },
       {
         q: `What kitchen cabinet styles are popular in ${city}?`,
-        a: `In ${city} we install a lot of white and soft-gray Shaker cabinets for a clean transitional look, along with flat-slab doors in natural wood tones for modern homes. Two-tone kitchens, with a contrasting island, remain a favorite. We help you pick a style that fits your home and holds its value.`,
+        a: `Shaker doors suit a traditional kitchen, while flat fronts emphasize the grain of natural wood. Compare samples against your floor and backsplash in both daylight and evening light.`,
       },
       {
         q: `Do you offer free estimates for kitchen remodels in ${city}?`,
@@ -259,14 +253,11 @@ export const cityServiceTemplates: Record<
       },
     ],
     trustPoints: (city) =>
-      trustPoints(
-        city,
-        `A licensed contractor scopes and prices your ${city} smart-home project, not a big-box installer. Call (714) 487-1860 and reach the owner directly.`,
-      ),
+      trustPoints(city),
     faqs: (city) => [
       {
         q: `Do smart home upgrades require permits in ${city}?`,
-        a: `Plug-in and swap-in devices like a video doorbell, a smart thermostat, or replacement smart switches generally do not need a permit. Once we add new circuits, run new wiring, or upgrade your electrical panel to support the load, ${city} requires an electrical permit. We handle the permit and inspection whenever the work calls for it.`,
+        a: `Ask the ${city} building department about the specific work. Distinguish plug-in devices from changes to fixed wiring, new circuits or a panel upgrade.`,
       },
       {
         q: `Can you add smart lighting to an existing home in ${city}?`,
@@ -274,7 +265,7 @@ export const cityServiceTemplates: Record<
       },
       {
         q: `How much do smart home upgrades cost in ${city}?`,
-        a: `Smart home projects in ${city} range widely. A few smart switches and a thermostat can run under $1,500, while whole-home automation with lighting, cameras, and panel work runs $8,000 and up. We scope it to what you actually want and give you a written estimate before we start.`,
+        a: `The main variables are the number of devices, wiring access, equipment compatibility and whether new circuits are needed. Separate the equipment budget from installation and configuration.`,
       },
       {
         q: `Do you serve ${city} for smart home installations?`,
@@ -300,11 +291,11 @@ export const cityServiceIntros: Record<
     anaheim:
       "Anaheim is our home base, and we have remodeled bathrooms in every corner of it, from the post-war ranch homes of West Anaheim to the hillside estates above Anaheim Hills. Older Anaheim baths often hide dated tile and undersized showers, and we rebuild them with proper waterproofing, curbless walk-in showers, and quartz vanities that fit the space. We pull the City of Anaheim permits and coordinate every inspection so the work is documented and done right.",
     fullerton:
-      "Fullerton's Craftsman bungalows near Cherrywood and the mid-century ranchers around Sunny Hills tend to have small, original bathrooms that make the most of an update. Ulloa Construction reworks them into bright, functional spaces with new tile, modern vanities, and waterproofing done the way it should be. We know the City of Fullerton permit process and keep the same crew on your project from demo to final walkthrough.",
+      "Fullerton's Craftsman bungalows near Cherrywood and the mid-century ranchers around Sunny Hills tend to have small, original bathrooms that make the most of an update. Ulloa Construction reworks them into bright, functional spaces with new tile, modern vanities, and waterproofing done the way it should be. We know the City of Fullerton permit process.",
     orange:
       "In the City of Orange, especially the Craftsman and Spanish Colonial homes around Old Towne and Chapman University, bathrooms often carry decades-old fixtures that no longer match how the home lives. We update them carefully, respecting the character of the house while adding walk-in showers, custom tile, and reliable ventilation. Older Orange homes can hold surprises behind the walls, so we prep the substrate properly and waterproof every wet area.",
     irvine:
-      "Irvine bathrooms tend to be well built but dated, especially the original primary baths in Woodbridge, Northwood, and Turtle Rock that still have builder-grade tile and oversized garden tubs. Ulloa Construction updates them into clean, modern spaces with curbless showers, quartz vanities, and proper waterproofing behind every wall. We are used to Irvine HOA design review and the city inspection process, so your remodel moves forward without surprises.",
+      "Irvine bathrooms tend to be well built but dated, especially the original primary baths in Woodbridge, Northwood, and Turtle Rock that still have builder-grade tile and oversized garden tubs. Ulloa Construction updates them into clean, modern spaces with curbless showers, quartz vanities, and proper waterproofing behind every wall. We are used to Irvine HOA design review and the city inspection process,.",
     "huntington-beach":
       "Bathrooms in Huntington Beach take a beating from the coastal salt air and humidity, whether the home sits in Old Town, along Huntington Harbour, or up near Seacliff. We remodel them with marine-grade fixtures, corrosion-resistant hardware, and a multi-layer waterproofing system that keeps moisture out of the framing for good. The result is a Surf City bathroom that looks sharp and holds up to life near the beach.",
     "santa-ana":
@@ -325,9 +316,9 @@ export const cityServiceIntros: Record<
     "buena-park":
       "Many Buena Park homes in Whitaker Bermuda, Stoneybrook, and the streets south of La Palma Avenue still have their original 1960s and 70s bathrooms. We transform them with walk-in showers, new vanities, updated flooring, and the proper waterproofing the older builds usually lack. Everything is permitted through the city and inspected so the work holds its value.",
     "costa-mesa":
-      "Costa Mesa bathrooms span everything from 1940s Eastside bungalows to 1970s Mesa Verde tract homes, and each era brings its own quirks behind the walls. Ulloa Construction updates them with walk-in showers, custom tile, and modern vanities, waterproofing every wet area regardless of the home's age. We have worked across all of Costa Mesa's neighborhoods and handle the city permits in-house.",
+      "Costa Mesa bathrooms span everything from 1940s Eastside bungalows to 1970s Mesa Verde tract homes, and each era brings its own quirks behind the walls. Ulloa Construction updates them with walk-in showers, custom tile, and modern vanities, waterproofing every wet area regardless of the home's age. We have worked across all of Costa Mesa's neighborhoods and handle the city permits.",
     cypress:
-      "Cypress homes are mostly solid 1960s and 70s single-family builds, and their original bathrooms are prime candidates for a modern rework. We convert dated tubs to walk-in showers, install new tile and vanities, and waterproof properly so moisture never reaches the framing. Ulloa Construction manages the full permit and inspection process with the city.",
+      "Cypress homes are mostly solid 1960s and 70s single-family builds, and their original bathrooms are prime candidates for a modern rework. We convert dated tubs to walk-in showers, install new tile and vanities, and waterproof properly so moisture is less likely to reach the framing. Ulloa Construction manages the full permit and inspection process with the city.",
     "fountain-valley":
       "Fountain Valley's well-built 1960s and 70s ranch homes near Mile Square Park often still carry their original bathrooms, tile and all. We update them into modern spaces with walk-in showers, new vanities, and reliable ventilation, waterproofed the way these older homes were not. It really is a nice place to live, and a well-done bathroom makes it even better.",
     "garden-grove":
@@ -394,7 +385,7 @@ export const cityServiceIntros: Record<
     "buena-park":
       "Many Buena Park kitchens in Whitaker Bermuda and Stoneybrook still have their original 1960s and 70s cabinets and closed-off layouts. Ulloa Construction transforms them with new cabinetry, quartz counters, and open floor plans that fit how families cook today. We handle the city permits for any layout, plumbing, or electrical changes.",
     "costa-mesa":
-      "Costa Mesa kitchens range from 1940s Eastside bungalows to 1970s Mesa Verde tract homes, each with its own layout challenges. We open them up, install custom cabinetry, and set stone counters with clean seams, working confidently across every construction era in the city. Permits and trade coordination are handled in-house.",
+      "Costa Mesa kitchens range from 1940s Eastside bungalows to 1970s Mesa Verde tract homes, each with its own layout challenges. We open them up, install custom cabinetry, and set stone counters with clean seams, working confidently across every construction era in the city. Permits and trade coordination are handled.",
     cypress:
       "Cypress kitchens in the city's 1960s and 70s homes are ideal candidates for a modern remodel. Ulloa Construction reworks the layout, installs new cabinetry, and sets quartz or stone counters for a kitchen that fits the way you actually cook. We manage the full permit and inspection process with the city.",
     "fountain-valley":
@@ -463,7 +454,7 @@ export const cityServiceIntros: Record<
     "buena-park":
       "Buena Park's 1960s and 70s homes in Whitaker Bermuda and Stoneybrook make solid smart-home candidates once the older wiring is addressed. We install smart lighting, thermostats, and cameras, adding the neutrals and circuits the devices need. As a licensed contractor we handle the electrical to code and permit it through the city.",
     "costa-mesa":
-      "Costa Mesa homeowners, from Eastside bungalows to Mesa Verde tract homes, add smart lighting, cameras, and automation across every construction era. Ulloa Construction installs the devices and handles the wiring behind them, adding neutrals and circuits where older homes need them. Electrical work is done to code and permitted in-house when required.",
+      "Costa Mesa homeowners, from Eastside bungalows to Mesa Verde tract homes, add smart lighting, cameras, and automation across every construction era. Ulloa Construction installs the devices and handles the wiring behind them, adding neutrals and circuits where older homes need them. Electrical work is done to code and permitted when required.",
     cypress:
       "Cypress's 1960s and 70s homes are great candidates for smart lighting, thermostats, and cameras, though the original wiring often needs a neutral or a new circuit first. We install the devices and handle the electrical behind them to code. Ulloa Construction manages the city permits whenever the work requires them.",
     "fountain-valley":

@@ -29,27 +29,47 @@ export default function RemodelStory() {
   const [active, setActive] = useState(3);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Next invokes onLoad after decoding. A responsive source change may abort
+  // an earlier decode, so wait for successful loads rather than treating an
+  // interrupted resize as a permanent failure.
+  const loaded = useRef(new Set<string>());
   useEffect(() => {
     const el = track.current;
     if (!el || failed) return;
+    if (!ready) return;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const layers = el.querySelectorAll<HTMLImageElement>(".stages img");
     let frame = 0;
+    let previous = -1;
+    const panel = el.querySelector<HTMLElement>(".panel");
+    if (!panel) return;
+    function reset() {
+      previous = -1;
+      for (const layer of layers) layer.style.removeProperty("clip-path");
+    }
     function update() {
       frame = 0;
-      if (!el) return;
+      if (!el || !panel) return;
+
       if (motion.matches) {
-        for (const layer of layers) layer.style.removeProperty("clip-path");
+        reset();
         return;
       }
       const { top, height } = el.getBoundingClientRect();
-      const panel = el.firstElementChild as HTMLElement;
+
       const start = Number.parseFloat(getComputedStyle(panel).top);
-      const progress = (start - top) / (height - panel.offsetHeight);
+      const progress = Math.min(
+        1,
+        Math.max(0, (start - top) / Math.max(1, height - panel.offsetHeight)),
+      );
+      if (progress === previous) return;
+      previous = progress;
       // Hold each stage still at its midpoint, scrubbing only the reveal between stages.
       layers.forEach((layer, i) => {
         if (i === 0) return;
-        const hidden = Math.min(1, Math.max(0, 0.5 + (i - 4 * progress) * 1.6));
+        // Smooth the start and end without introducing a time-based lag on reversal.
+        const t = Math.min(1, Math.max(0, 0.5 + (i - 4 * progress) * 1.24));
+        const hidden = t * t * (3 - 2 * t);
         layer.style.clipPath = "inset(0 " + hidden * 100 + "% 0 0)";
       });
       setActive(Math.max(0, Math.min(3, Math.floor(progress * 4))));
@@ -57,19 +77,18 @@ export default function RemodelStory() {
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
     }
-    setReady(true);
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     motion.addEventListener("change", schedule);
     return () => {
       cancelAnimationFrame(frame);
-      for (const layer of layers) layer.style.removeProperty("clip-path");
+      reset();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       motion.removeEventListener("change", schedule);
     };
-  }, [failed]);
+  }, [ready, failed]);
   function select(index: number) {
     const el = track.current;
     if (!el) return;
@@ -111,6 +130,10 @@ export default function RemodelStory() {
               alt={alt}
               aria-hidden={active !== i}
               data-visible={i === active}
+              onLoad={() => {
+                loaded.current.add(file);
+                if (loaded.current.size === stages.length) setReady(true);
+              }}
               onError={() => {
                 setActive(file === "finish" ? 0 : 3);
                 setFailed(true);

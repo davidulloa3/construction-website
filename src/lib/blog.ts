@@ -511,7 +511,7 @@ const posts: BlogPost[] = [
     body: `
 <h2>Kitchen Remodel Costs in Orange County: What to Expect in 2025</h2>
 <p>If you're planning a kitchen remodel in Orange County, understanding the cost landscape is essential before you start knocking down walls or picking out cabinet finishes. Kitchen remodeling is one of the most popular home improvement projects in Southern California. A well-executed kitchen renovation can dramatically improve your quality of life and add significant value to your home in a competitive OC real estate market.</p>
-<p>At Ulloa Construction, we've completed hundreds of kitchen remodels throughout Anaheim, Fullerton, Orange, Irvine, Huntington Beach, and Santa Ana. Here's our honest, up-to-date breakdown of what you can expect to pay in 2025.</p>
+<p>Use this 2025 guide to compare kitchen layouts and material allowances. Request current local quotes before setting your construction budget.</p>
 
 <h2>The Three Tiers of Kitchen Remodeling</h2>
 

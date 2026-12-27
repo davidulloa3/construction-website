@@ -51,12 +51,12 @@ export default function ContactPage() {
             Let&apos;s Talk
           </p>
           <h1 id="contact-page-heading" className="text-5xl sm:text-6xl font-black text-[#f5f5f5] mb-4">
-            Contact Ulloa
-            <span className="text-[#63482f]"> Construction</span>
+            Remodeling Estimates
+            <span className="text-[#63482f]"> in Orange County, CA</span>
           </h1>
           <p className="text-[#63482f] text-sm font-medium mb-4">CSLB Lic. #1144906.</p>
           <p className="text-xl text-[#a0a0a0] max-w-2xl mx-auto">
-            Ready to get started? Call us or fill out the form below. We will follow up within 24 hours to talk through your project.
+            Ready to get started? Call us or fill out the form below. We will follow up to talk through your project.
           </p>
         </div>
       </section>
@@ -171,7 +171,7 @@ export default function ContactPage() {
                     </div>
                     <h2 className="text-3xl font-black text-[#f5f5f5] mb-3">Message Sent!</h2>
                     <p className="text-[#a0a0a0] text-lg">
-                      We&apos;ll be in touch within 24 hours.
+                      We&apos;ll be in touch.
                     </p>
                   </div>
                 ) : (
@@ -180,7 +180,7 @@ export default function ContactPage() {
                       Request a Free Estimate
                     </h2>
                     <p className="text-[#a0a0a0] text-sm mb-6">
-                      After you submit, we&apos;ll receive your details and follow up within 24 hours.
+                      After you submit, we&apos;ll receive your details and follow up.
                     </p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">

@@ -1,3 +1,7 @@
+import {sitePrompt} from "@/lib/sitePlanning";
+import {projects,projectId} from "@/lib/portfolio";
+import Image from "next/image";
+import {Breadcrumbs,businessId} from "@/components/SearchContext";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!data) return {};
   return {
     title: { absolute: data.template.title(data.city) },
-    description: data.template.metaDescription(data.city),
+    description: data.template.name+" in "+data.city+", CA. "+sitePrompt(data.citySlug,data.template.slug)+" Request an estimate from Ulloa Construction.",
     alternates: {
       canonical: `https://www.ulloa-construction.com/locations/${city}/${service}`,
     },
@@ -31,7 +35,7 @@ export default async function CityServicePage({ params }: Props) {
   if (!data) notFound();
 
   const { template, city: cityName, county } = data;
-  const faqs = template.faqs(cityName);
+  const faqs = [{q:"What should I check before my site visit in "+cityName+"?",a:sitePrompt(data.citySlug,template.slug)},...template.faqs(cityName)];
   const trustPoints = template.trustPoints(cityName);
 
   const serviceJsonLd = {
@@ -39,13 +43,13 @@ export default async function CityServicePage({ params }: Props) {
     "@type": "Service",
     name: `${template.name} in ${cityName}`,
     provider: {
-      "@type": "LocalBusiness",
+      "@type": "GeneralContractor","@id":businessId,
       name: "Ulloa Construction",
       telephone: "+1-714-487-1860",
       hasCredential: {
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "CSLB License",
-        serialNumber: "1144906",
+        identifier: "1144906",
       },
     },
     areaServed: {
@@ -68,7 +72,7 @@ export default async function CityServicePage({ params }: Props) {
   };
 
   return (
-    <div className="pt-16">
+    <div style={{paddingTop:"var(--bar)"}}><Breadcrumbs trail={[["Service areas","/locations"],[cityName,"/locations/"+city],[template.name,"/locations/"+city+"/"+service]]}/>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -88,13 +92,12 @@ export default async function CityServicePage({ params }: Props) {
         aria-labelledby="city-service-hero-heading"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
+          fill sizes="100vw"
           src={template.heroImage}
-          alt={`${template.name} in ${cityName}, CA by Ulloa Construction`}
+          alt={service==="smart-home-upgrades"?"Home theater with projection screen":service==="kitchen-remodeling"?"Glass-front cabinetry beside the refrigerator":"Double vanity with vessel sinks"}
           className="absolute inset-0 w-full h-full object-cover opacity-40"
-          fetchPriority="high"
-          width={1600}
-          height={900}
+          preload
         />
         <div className="absolute inset-0 hero-overlay" aria-hidden="true" />
         <div
@@ -110,7 +113,7 @@ export default async function CityServicePage({ params }: Props) {
             id="city-service-hero-heading"
             className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#f5f5f5] leading-tight mb-6"
           >
-            {template.name} in
+            {template.name} in{" "}
             <br />
             <span className="text-[#1e88e5]">{cityName}, CA</span>
           </h1>
@@ -137,6 +140,7 @@ export default async function CityServicePage({ params }: Props) {
         aria-label="About our work in this city"
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <div className="local-links"><Link href={service==="kitchen-remodeling"?"/blog/kitchen-remodel-cost-orange-county":service==="bathroom-remodeling"?"/blog/bathroom-remodel-cost-orange-county":"/blog/smart-home-upgrades-orange-county-2025"}>{template.name} planning guide ↗</Link>{projects.filter(p=>p.city===city&&p.category.toLowerCase()+"-remodeling"===service).map(p=><Link key={p.title} href={"/projects#"+projectId(p)}>{p.title} · {p.location} ↗</Link>)}</div>
           <p className="text-[#a0a0a0] text-lg leading-relaxed">{data.intro}</p>
           <p className="text-[#a0a0a0] text-lg leading-relaxed">
             Want the full scope of what we do? See our{" "}
@@ -297,7 +301,7 @@ export default async function CityServicePage({ params }: Props) {
             Get a Free {template.name} Estimate in {cityName}
           </h2>
           <p className="text-[#a0a0a0] text-center mb-8">
-            Fill out the form and we&apos;ll be in touch within 24 hours. No
+            Fill out the form and we&apos;ll be in touch. No
             obligation, no pressure.
           </p>
           <LeadCaptureForm />

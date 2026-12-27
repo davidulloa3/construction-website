@@ -1,3 +1,4 @@
+import {Breadcrumbs,businessId} from "@/components/SearchContext";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -43,24 +44,26 @@ export default async function BlogPostPage({ params }: Props) {
     description: post.metaDescription,
     datePublished: post.date,
     author: {
-      "@type": "Organization",
+      "@type": "Organization","@id":businessId,
       name: "Ulloa Construction",
       url: "https://www.ulloa-construction.com",
     },
     publisher: {
-      "@type": "Organization",
+      "@type": "Organization","@id":businessId,
       name: "Ulloa Construction",
       url: "https://www.ulloa-construction.com",
       logo: {
         "@type": "ImageObject",
-        url: "https://www.ulloa-construction.com/icon.png",
+        url: "https://www.ulloa-construction.com/favicon.png",
       },
     },
   };
 
   // Related posts: up to 2 other posts
   const allPosts = getBlogPosts();
-  const relatedPosts = allPosts.filter((p) => p.slug !== slug).slice(0, 2);
+  const topic=slug.split("-")[0];
+  const relatedPosts=allPosts.filter(p=>p.slug!==slug).sort((a,b)=>Number(b.slug.startsWith(topic))-Number(a.slug.startsWith(topic))).slice(0,2);
+  const service=slug.includes("bathroom")?"bathroom-remodeling":slug.includes("kitchen")?"kitchen-remodeling":slug.includes("adu")?"adu-construction":slug.includes("smart-home")?"smart-home-upgrades":slug.includes("roof")?"roofing":slug.includes("flooring")?"flooring":slug.includes("addition")?"room-additions":null;
 
   return (
     <div className="pt-16 bg-[#0f0f0f] min-h-screen">
@@ -69,37 +72,7 @@ export default async function BlogPostPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* ── Breadcrumb ────────────────────────────────────────── */}
-      <nav
-        className="bg-[#0f0f0f] border-b border-[#2a2a2a] py-4"
-        aria-label="Breadcrumb"
-      >
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ol className="flex items-center gap-2 text-sm text-[#a0a0a0]">
-            <li>
-              <Link
-                href="/blog"
-                className="hover:text-[#f5f5f5] transition-colors"
-              >
-                Blog
-              </Link>
-            </li>
-            <li aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                className="w-3.5 h-3.5 fill-current"
-                aria-hidden="true"
-              >
-                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-              </svg>
-            </li>
-            <li className="text-[#f5f5f5] truncate" aria-current="page">
-              {post.title}
-            </li>
-          </ol>
-        </div>
-      </nav>
-
+      <Breadcrumbs trail={[["Guides","/blog"],[post.title,"/blog/"+slug]]}/>
       {/* ── Article ───────────────────────────────────────────── */}
       <article className="py-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -137,6 +110,7 @@ export default async function BlogPostPage({ params }: Props) {
             dangerouslySetInnerHTML={{ __html: post.body }}
           />
 
+          {service&&<Link className="underline" href={"/services/"+service}>Explore {service.replaceAll("-"," ").replace("adu","ADU")} in Orange County ↗</Link>}
           {/* CTA */}
           <div className="mt-12 bg-[#1a1a1a] border border-[#1565c0]/40 rounded-xl p-8">
             <p className="text-[#f5f5f5] font-bold text-xl mb-3">

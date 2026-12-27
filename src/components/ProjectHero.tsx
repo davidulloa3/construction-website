@@ -18,20 +18,44 @@ export default function ProjectHero() {
   const [index, setIndex] = useState(0);
   return (
     <section className="feature" aria-label="Project photography">
-      <Image
-        src={"/images/" + views[index][0]}
-        alt={views[index][1]}
-        fill
-        sizes="100vw"
-        fetchPriority="high"
-        loading="eager"
-      />
+      {index === 0 ? (
+        <picture>
+          <source
+            media="(max-width: 760px) and (orientation: portrait)"
+            type="image/avif"
+            srcSet="/images/remodel/anaheim-hills-kitchen-720.avif 720w, /images/remodel/anaheim-hills-kitchen-1080.avif 1080w"
+            sizes="100vw"
+          />
+          <source
+            type="image/avif"
+            srcSet="/images/remodel/anaheim-hills-kitchen-1280.avif 1280w, /images/remodel/anaheim-hills-kitchen-1920.avif 1920w"
+            sizes="100vw"
+          />
+          {/* Pre-encoded crops avoid a cold image transform on the first request. */}
+          <img
+            src="/images/gallery-2.jpg"
+            width={2048}
+            height={995}
+            alt={views[0][1]}
+            fetchPriority="high"
+          />
+        </picture>
+      ) : (
+        <Image
+          src={"/images/" + views[index][0]}
+          alt={views[index][1]}
+          fill
+          sizes="100vw"
+          fetchPriority="high"
+          loading="eager"
+        />
+      )}
       <div className="headline">
-        <p className="kicker">Residential construction &amp; remodeling</p>
+        <p className="kicker">Ulloa Construction · Anaheim, CA</p>
         <h1>
-          Home remodeling
-          <br />
-          <em>in Orange County</em>
+          General Contractor &amp; <br />
+          Home Remodeling <br />
+          <em>in Orange County, CA</em>
         </h1>
         <div className="actions">
           <a className="solid" href="#estimate">

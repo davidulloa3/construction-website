@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: { absolute: "Luxury Bathroom Remodeling in Orange County | Ulloa Construction" },
   alternates: {canonical: "/services/bathroom-remodeling"},
   description:
-    "Transform your outdated bathroom into a beautiful luxury space. Free design consultation + free estimate. Financing available. Licensed. CSLB #1144906. Serving all of Orange County, CA.",
+    "Transform your outdated bathroom into a beautiful luxury space. Free design consultation + free estimate.  Licensed. CSLB #1144906. Serving all of Orange County, CA.",
   robots: {
     index: false,
     follow: false,
@@ -31,14 +31,14 @@ const benefits = [
   {
     title: "Clear Communication From Start to Finish",
     description:
-      "No surprises. Before work begins you&apos;ll have a detailed written estimate, a clear project timeline, and a direct line to our crew. We communicate daily so you&apos;re never left wondering.",
+      "Before work begins you&apos;ll have a detailed written estimate, a clear project timeline, and a direct line to our crew. We communicate daily so you&apos;re never left wondering.",
     iconPath:
       "M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z",
   },
   {
     title: "Licensed & Local to Orange County",
     description:
-      "Ulloa Construction is CSLB Licensed #1144906. We&apos;ve been serving OC homeowners for years and stand behind every project we complete.",
+      "Ulloa Construction is CSLB Licensed #1144906. Verify the General Building classification with the CSLB.",
     iconPath:
       "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z",
   },
@@ -105,7 +105,8 @@ const jsonLd = {
   "@type": "Service",
   name: "Bathroom Remodeling",
   provider: {
-    "@type": "LocalBusiness",
+    "@type": "GeneralContractor",
+    "@id":"https://www.ulloa-construction.com/#business",
     name: "Ulloa Construction",
     telephone: "+1-714-487-1860",
     address: {
@@ -117,19 +118,13 @@ const jsonLd = {
     hasCredential: {
       "@type": "EducationalOccupationalCredential",
       credentialCategory: "CSLB License",
-      serialNumber: "1144906",
+      identifier: "1144906",
     },
 
   },
   areaServed: "Orange County, CA",
   description:
-    "Luxury bathroom remodeling in Orange County, CA. Custom walk-in showers, tile, vanities, heated floors, and full gut remodels. Free design consultation and estimate. Financing available.",
-  offers: {
-    "@type": "Offer",
-    description: "Free design consultation and free estimate",
-    price: "0",
-    priceCurrency: "USD",
-  },
+    "Luxury bathroom remodeling in Orange County, CA. Custom walk-in showers, tile, vanities, heated floors, and full gut remodels. Free design consultation and estimate. ",
 };
 
 export default function BathroomRemodelingPage() {
@@ -159,7 +154,7 @@ export default function BathroomRemodelingPage() {
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center animate-fade-in-up">
           <p className="inline-flex items-center gap-2 text-[#1e88e5] text-sm font-semibold tracking-widest uppercase mb-5 bg-[#1565c0]/10 border border-[#1565c0]/20 px-4 py-1.5 rounded-full">
-            CSLB Lic. #1144906 &middot; Licensed &middot; Financing Available
+            CSLB Lic. #1144906 &middot; Licensed &middot; Written Estimates
           </p>
 
           <h1
@@ -214,7 +209,7 @@ export default function BathroomRemodelingPage() {
               <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#1565c0]" aria-hidden="true">
                 <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z" />
               </svg>
-              Financing Available
+              Written Estimates
             </span>
           </div>
         </div>
@@ -252,8 +247,8 @@ export default function BathroomRemodelingPage() {
                 {[
                   "Free in-home consultation — no pressure, no obligation",
                   "Detailed written estimate before any work starts",
-                  "One licensed crew from demo to final install",
-                  "Financing available for qualified homeowners",
+                  "Coordination from demolition through installation",
+                  "Discuss material allowances before ordering",
                   "CSLB #1144906 · General Building",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
@@ -295,7 +290,7 @@ export default function BathroomRemodelingPage() {
                 Schedule Your Free Consultation
               </h3>
               <p className="text-[#a0a0a0] text-sm mb-6">
-                Takes 60 seconds. We&apos;ll reach out within 24 hours to confirm your appointment.
+                We&apos;ll reach out to confirm your appointment.
               </p>
               <BathroomLeadForm />
             </div>
@@ -424,7 +419,7 @@ export default function BathroomRemodelingPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <p className="text-amber-400 font-semibold text-sm uppercase tracking-widest mb-3">
-              Simple. Clear. No Surprises.
+              Simple. Clear. Step by Step.
             </p>
             <h2
               id="process-heading"
@@ -540,7 +535,7 @@ export default function BathroomRemodelingPage() {
             Schedule your free design consultation and estimate with Ulloa Construction today.
           </p>
           <p className="text-white/60 text-base mb-10">
-            Financing available &middot; No pressure &middot; CSLB #1144906
+            Free estimate &middot; No pressure &middot; CSLB #1144906
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
