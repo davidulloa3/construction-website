@@ -151,7 +151,12 @@ export default function RemodelStory() {
                 onClick={() => select(i)}
               >
                 <span>0{i + 1}</span>
-                {label}
+                {i < 2 ? label : (
+                  <>
+                    <span className="wide-label">{label}</span>
+                    <span className="short-label">{i === 2 ? "Cabinetry" : "Complete"}</span>
+                  </>
+                )}
               </button>
             ))}
           </div>

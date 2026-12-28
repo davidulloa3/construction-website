@@ -1,3 +1,5 @@
+import { visibleStudies, services as studyServices } from "@/lib/caseStudies";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Breadcrumbs, businessId } from "./SearchContext";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,8 +16,12 @@ export const studios = [
       "Plan kitchen remodeling in Orange County with Ulloa Construction. Compare layouts, cabinetry, lighting and countertop options and request a written estimate.",
     timing:
       "Cabinet delivery often sets the start date. Final countertop measurements follow cabinet installation, so allow time for fabrication before the sink and backsplash go in.",
-    photo: "gallery-1.jpg",
-    alt: "A white kitchen island facing a cooktop and wall ovens",
+    photo: "/projects/waterfall-island-kitchen/waterfall-kitchen-island.webp",
+    alt: "Waterfall island with counter seating and woven pendant lighting in an Anaheim kitchen",
+    card: {
+      photo: "/projects/white-kitchen-remodel/white-kitchen-dining-area.webp",
+      alt: "White kitchen cabinetry alongside a dining table in Anaheim",
+    },
     intro:
       "Plan the path from refrigerator to sink to range. We fit cabinetry, task lighting and work surfaces around the way you cook.",
     detail: "A place to gather",
@@ -34,8 +40,12 @@ export const studios = [
       "Plan a bathroom remodel in Orange County. Explore walk-in showers, waterproofing, tile and vanities with Ulloa Construction in Anaheim.",
     timing:
       "Allow time for rough plumbing, waterproofing and tile installation before measuring for glass. If this is your only bathroom, arrange alternate access before demolition.",
-    photo: "gallery-3.jpg",
-    alt: "Wood double vanity with vessel sinks and a tiled wet area",
+    photo: "/projects/double-vanity-remodel/double-vanity-and-glass-shower.webp",
+    alt: "Irvine bathroom with a wood double vanity, paired mirrors and glass shower",
+    card: {
+      photo: "/projects/rain-shower-remodel/brass-trimmed-rain-shower.webp",
+      alt: "Anaheim glass shower with an overhead rain showerhead and recessed tile shelf",
+    },
     intro:
       "Build a bathroom around the morning routine, from vanity storage and mirror lighting to shower access, ventilation and waterproofing.",
     detail: "Two sinks, one continuous counter",
@@ -54,7 +64,7 @@ export const studios = [
       "Coordinate an Orange County full-home remodel with Ulloa Construction. Plan room layouts, flooring, lighting and construction phases around your household.",
     timing:
       "Moving walls and updating shared utilities affects several rooms at once. A room-by-room schedule should show when bathrooms, cooking facilities and entrances will be available.",
-    photo: "gallery-8.jpg",
+    photo: "/images/gallery-8.jpg",
     alt: "Kitchen and dining area connected by matching white millwork",
     intro:
       "Coordinate kitchens, bathrooms, flooring and millwork in one plan. We look at how rooms connect and which areas need to stay usable during construction.",
@@ -74,7 +84,7 @@ export const studios = [
       "Explore ADU construction in Orange County with Ulloa Construction. Compare garage conversions and detached homes, site access, utility routes and costs.",
     timing:
       "Separate design and city review from the construction schedule. A long utility run or a garage foundation that needs work can change both the budget and the order of work.",
-    photo: "gallery-6.jpg",
+    photo: "/images/gallery-6.jpg",
     alt: "Built-in shelving with individual lights in a narrow alcove",
     intro:
       "Compare a garage conversion with a detached accessory dwelling unit. Start with site access, utility routes and privacy between the two homes.",
@@ -140,7 +150,10 @@ export function Areas({
               {c.name}
             </Link>
           ))}
-          <Link href="/locations">All cities →</Link>
+          <Link href="/locations">
+            All cities{" "}
+            <ArrowRight className="link-arrow" strokeWidth={1.6} aria-hidden />
+          </Link>
         </div>
       </div>
     </section>
@@ -152,7 +165,8 @@ export function Directory({ omit }: { omit?: string }) {
       <div className="caption">
         <h2>{omit ? "Other services" : "Our services"}</h2>
         <Link className="line" href="/services">
-          All services ↗
+          All services{" "}
+          <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden />
         </Link>
       </div>
       <div className="directory">
@@ -162,14 +176,21 @@ export function Directory({ omit }: { omit?: string }) {
             <Link href={"/services/" + s.slug} key={s.slug}>
               <div>
                 <Image
-                  src={"/images/" + s.photo}
-                  alt={s.alt}
+                  src={s.card?.photo ?? s.photo}
+                  alt={s.card?.alt ?? s.alt}
                   fill
                   sizes="(max-width:700px) 90vw, 31vw"
                 />
               </div>
               <h3>
-                {s.name} <span aria-hidden>↗</span>
+                {s.name}{" "}
+                <span aria-hidden>
+                  <ArrowUpRight
+                    className="link-arrow"
+                    strokeWidth={1.6}
+                    aria-hidden
+                  />
+                </span>
               </h3>
             </Link>
           ))}
@@ -221,7 +242,12 @@ export function Primary({
           </h1>
           <p>{s.intro}</p>
           <a href="#estimate" className="solid">
-            Request a free estimate ↗
+            Request a free estimate{" "}
+            <ArrowUpRight
+              className="link-arrow"
+              strokeWidth={1.6}
+              aria-hidden
+            />
           </a>
         </div>
         <figure>
@@ -229,7 +255,7 @@ export function Primary({
             preload
             fill
             sizes="(max-width:760px) 90vw, 48vw"
-            src={"/images/" + s.photo}
+            src={s.photo}
             alt={s.alt}
           />
           {s.slug === "adu-construction" && (
@@ -250,7 +276,11 @@ export function Primary({
             {s.slug === "adu-construction"
               ? "See the interior reference"
               : "Explore a related project"}{" "}
-            ↗
+            <ArrowUpRight
+              className="link-arrow"
+              strokeWidth={1.6}
+              aria-hidden
+            />
           </Link>
         </div>
         <div>
@@ -263,11 +293,27 @@ export function Primary({
         </div>
       </section>
       <div className="guides reading">
+        {visibleStudies
+          .filter((study) => studyServices[study.category] === s.slug)
+          .map((study) => (
+            <Link
+              key={study.slug}
+              prefetch={false}
+              href={"/projects/" + study.slug}
+            >
+              {study.title}{" "}
+              <ArrowUpRight
+                className="link-arrow"
+                strokeWidth={1.6}
+                aria-hidden
+              />
+            </Link>
+          ))}
         <Link href={"/blog/" + s.guide}>
           {s.slug === "interior-remodeling"
             ? "Compare adding space and moving"
             : "Read the cost guide"}{" "}
-          ↗
+          <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden />
         </Link>
         <Link href="/#process">How our remodeling process works</Link>
       </div>

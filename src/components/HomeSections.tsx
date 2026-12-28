@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -40,7 +41,7 @@ export function Credentials() {
     <div className="credentials">
       <span>Ulloa Construction · Anaheim, CA</span>
       <a href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=1144906">
-        CSLB #1144906 · B General Building ↗
+        CSLB #1144906 · B General Building <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden />
       </a>
       <a href="tel:+17144871860">(714) 487-1860</a>
     </div>
@@ -62,16 +63,16 @@ export function HomeNeeds() {
           through whether a different layout, a focused update or an addition
           would help.
         </p>
-        <a className="solid" href="#estimate">
-          Schedule a consultation ↗
+        <a className="solid home-consultation" href="#estimate">
+          Schedule a consultation <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden />
         </a>
       </div>
       <figure>
         <Image
           fill
           sizes="(max-width:760px) 88vw, 45vw"
-          src="/images/gallery-8.jpg"
-          alt="Dining table beside an open kitchen and recessed storage"
+          src="/projects/orange-media-cabinetry/custom-media-wall.webp"
+          alt="Built-in media wall in Orange with illuminated wood shelves and painted cabinets"
         />
       </figure>
     </section>
@@ -92,7 +93,7 @@ export function Approach() {
           discuss changes before the next trade starts.
         </p>
         <Link className="line" href="/about">
-          About our company ↗
+          About our company <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden />
         </Link>
       </div>
     </section>

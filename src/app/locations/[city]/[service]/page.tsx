@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import {sitePrompt} from "@/lib/sitePlanning";
 import {projects,projectId} from "@/lib/portfolio";
 import Image from "next/image";
@@ -140,7 +141,7 @@ export default async function CityServicePage({ params }: Props) {
         aria-label="About our work in this city"
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <div className="local-links"><Link href={service==="kitchen-remodeling"?"/blog/kitchen-remodel-cost-orange-county":service==="bathroom-remodeling"?"/blog/bathroom-remodel-cost-orange-county":"/blog/smart-home-upgrades-orange-county-2025"}>{template.name} planning guide ↗</Link>{projects.filter(p=>p.city===city&&p.category.toLowerCase()+"-remodeling"===service).map(p=><Link key={p.title} href={"/projects#"+projectId(p)}>{p.title} · {p.location} ↗</Link>)}</div>
+          <div className="local-links"><Link href={service==="kitchen-remodeling"?"/blog/kitchen-remodel-cost-orange-county":service==="bathroom-remodeling"?"/blog/bathroom-remodel-cost-orange-county":"/blog/smart-home-upgrades-orange-county-2025"}>{template.name} planning guide <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden /></Link>{projects.filter(p=>p.city===city&&p.category.toLowerCase()+"-remodeling"===service).map(p=><Link key={p.title} href={"/projects#"+projectId(p)}>{p.title} · {p.location} <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden /></Link>)}</div>
           <p className="text-[#a0a0a0] text-lg leading-relaxed">{data.intro}</p>
           <p className="text-[#a0a0a0] text-lg leading-relaxed">
             Want the full scope of what we do? See our{" "}

@@ -1,4 +1,5 @@
 "use client";
+import { ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -53,7 +54,7 @@ export default function ProjectHero() {
         </h1>
         <div className="actions">
           <a className="solid" href="#estimate">
-            Plan a Consultation <span aria-hidden>↗</span>
+            Plan a Consultation <span aria-hidden><ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden /></span>
           </a>
           <Link prefetch={false} className="line" href="/projects">
             View Projects
@@ -62,7 +63,7 @@ export default function ProjectHero() {
       </div>
       <div className="edge">
         <a href="#transformations">
-          <span aria-hidden>↓</span> Explore the process
+          <span aria-hidden><ArrowDown className="link-arrow" strokeWidth={1.6} aria-hidden /></span> Explore the process
         </a>
         <div>
           <span aria-live="polite">
@@ -79,7 +80,7 @@ export default function ProjectHero() {
                 setIndex((index + n + views.length) % views.length)
               }
             >
-              {n === 1 ? "→" : "←"}
+              {n === 1 ? <ArrowRight className="link-arrow" strokeWidth={1.6} aria-hidden /> : <ArrowLeft className="link-arrow" strokeWidth={1.6} aria-hidden />}
             </button>
           ))}
         </div>

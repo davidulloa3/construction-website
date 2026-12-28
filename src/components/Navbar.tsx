@@ -1,4 +1,5 @@
 "use client";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -89,7 +90,7 @@ export default function Navbar() {
               </Link>
             ))}
             <Link prefetch={false} href="/services" onClick={close}>
-              All services →
+              All services <ArrowRight className="link-arrow" strokeWidth={1.6} aria-hidden />
             </Link>
           </div>
         </details>
@@ -106,7 +107,7 @@ export default function Navbar() {
         ))}
       </nav>
       <Link prefetch={false} className="solid" href="/contact" onClick={close}>
-        Free Estimate <span aria-hidden>↗</span>
+        Free Estimate <span aria-hidden><ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden /></span>
       </Link>
     </header>
   );

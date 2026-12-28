@@ -1,3 +1,4 @@
+import { visibleStudies } from "@/lib/caseStudies";
 import type { MetadataRoute } from "next";
 import { blogSlugList } from "@/lib/blog";
 import { cityServiceParams } from "@/lib/cityServices";
@@ -73,6 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticPages,
+    ...visibleStudies.map((s) => ({ url: `${baseUrl}/projects/${s.slug}` })),
     ...servicePages,
     ...locationPages,
     ...cityServicePages,

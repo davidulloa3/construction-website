@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { Credentials, Process } from "@/components/HomeSections";
 import { Invitation } from "@/components/Journal";
@@ -26,7 +27,7 @@ export default function AboutPage() {
             space today.
           </p>
           <Link className="line" href="/services">
-            Explore our services ↗
+            Explore our services <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden />
           </Link>
         </div>
         <figure>
@@ -64,7 +65,7 @@ export default function AboutPage() {
             the next trade starts.
           </p>
           <Link className="line" href="/projects#anaheim-interior">
-            See the Anaheim built-ins ↗
+            See the Anaheim built-ins <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden />
           </Link>
         </div>
       </section>

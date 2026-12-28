@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import logoSrc from "../../public/favicon.png";
@@ -211,7 +212,7 @@ export default function Footer() {
               href="/locations"
               className="text-xs text-[#d4b995] hover:text-[#d4b995]/80 font-medium transition-colors"
             >
-              View all service areas →
+              View all service areas <ArrowRight className="link-arrow" strokeWidth={1.6} aria-hidden />
             </Link>
           </div>
           <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-2" role="list">

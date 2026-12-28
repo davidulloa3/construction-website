@@ -1,5 +1,5 @@
 // Run after next build. Optional argument specifies the .next/server/app directory.
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 const dir = process.argv[2] || ".next/server/app";
@@ -30,7 +30,17 @@ const issues = [],
   schema = {},
   anchors = [];
 const flag = (path, why) => issues.push([path, why]);
-if (paths.size !== 168 || urls.length !== 168) flag("/", "sitemap count");
+if (
+  [...paths].filter((p) => !p.startsWith("/projects/")).length !== 168 ||
+  paths.size !== urls.length
+)
+  flag("/", "sitemap count");
+// Preview studies must pass the same checks before sitemap approval.
+if (preview && existsSync(join(dir, "projects"))) {
+  for (const file of readdirSync(join(dir, "projects"))) {
+    if (file.endsWith(".html")) paths.add("/projects/" + file.slice(0, -5));
+  }
+}
 for (const path of [
   ...paths,
   "/services/bathroom-renovation",

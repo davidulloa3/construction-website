@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import {Breadcrumbs,businessId} from "@/components/SearchContext";
 import {Primary,studios} from "@/components/Design";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const studio=studios.find(s=>s.slug===slug);
   if(studio){
     const title=studio.name+" in Orange County, CA | Ulloa Construction";
-    return {title:{absolute:title},description:studio.description,alternates:{canonical:"/services/"+slug},openGraph:{title,description:studio.description,url:"/services/"+slug,images:[{url:"/images/"+studio.photo,alt:studio.alt}]}};
+    return {title:{absolute:title},description:studio.description,alternates:{canonical:"/services/"+slug},openGraph:{title,description:studio.description,url:"/services/"+slug,images:[{url:studio.photo,alt:studio.alt}]}};
   }
   return {
     title: service.titleTag
@@ -308,7 +309,7 @@ export default async function ServiceSlugPage({ params }: Props) {
             </div>
             <p className="mt-8">
               <Link href="/locations" className="text-[#1e88e5] hover:text-[#1565c0] font-semibold transition-colors">
-                View all 34 Orange County service areas →
+                View all 34 Orange County service areas <ArrowRight className="link-arrow" strokeWidth={1.6} aria-hidden />
               </Link>
             </p>
           </div>

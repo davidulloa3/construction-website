@@ -1,3 +1,4 @@
+import { ArrowDownRight } from "lucide-react";
 import { Invitation, Story } from "@/components/Journal";
 import type { Metadata } from "next";
 
@@ -34,7 +35,7 @@ export default function BlogPage() {
         <nav className="reading" aria-label="Journal topics">
           {sections.map((s, i) => (
             <a key={s} href={"#topic-" + i}>
-              {s} ↘
+              {s} <ArrowDownRight className="link-arrow" strokeWidth={1.6} aria-hidden />
             </a>
           ))}
         </nav>

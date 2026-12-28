@@ -1,7 +1,7 @@
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import Testimonials from "@/components/Testimonials";
 import {
   Approach,
-  Credentials,
   HomeNeeds,
   Process,
 } from "@/components/HomeSections";
@@ -139,7 +139,17 @@ export default function HomePage() {
       <div className="design">
         <ProjectHero />
         <RemodelStory />
-        <Credentials />
+        <div className="home-license">
+          <strong>
+            <ShieldCheck size={20} strokeWidth={1.6} aria-hidden />
+            Licensed General Contractor
+          </strong>
+          <p>Based in Anaheim. Serving Orange County.</p>
+          <p>CSLB #1144906 · Class B</p>
+          <a href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=1144906">
+            Verify contractor license
+          </a>
+        </div>
         <Directory />
         <HomeNeeds />
         <section className="spread wrap" id="projects">
@@ -160,7 +170,7 @@ export default function HomePage() {
               while recessed lights pick up the texture after sunset.
             </p>
             <Link className="line" href="/projects#yorba-linda-interior">
-              Explore our projects ↗
+              Explore our projects <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden />
             </Link>
           </div>
         </section>

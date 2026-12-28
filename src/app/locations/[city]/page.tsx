@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import {projects,projectId} from "@/lib/portfolio";
 import Image from "next/image";
 import {Breadcrumbs,businessId} from "@/components/SearchContext";
@@ -143,7 +144,7 @@ export default async function LocationPage({ params }: Props) {
           <p className="text-[#a0a0a0] text-lg leading-relaxed">
             {location.para2}
           </p>
-          <div className="local-links">{projects.filter(p=>p.city===city).map(p=><Link key={p.title} href={"/projects#"+projectId(p)}>{p.title} · {p.location} ↗</Link>)}</div>
+          <div className="local-links">{projects.filter(p=>p.city===city).map(p=><Link key={p.title} href={"/projects#"+projectId(p)}>{p.title} · {p.location} <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden /></Link>)}</div>
           {location.localIntro && (
             <p className="text-[#a0a0a0] text-lg leading-relaxed">
               {location.localIntro}

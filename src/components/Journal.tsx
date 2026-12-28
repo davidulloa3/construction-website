@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { BlogPost } from "@/lib/blog";
@@ -69,7 +70,7 @@ export function Story({
         </p>
         <Title>
           <Link className="story-title" href={"/blog/" + post.slug}>
-            {post.title} ↗
+            {post.title} <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden />
           </Link>
         </Title>
         <p>{post.excerpt}</p>
@@ -84,7 +85,7 @@ export function Invitation() {
       <h2>Tell us about your home</h2>
       <div className="actions">
         <Link className="solid" href="/contact">
-          Request a consultation ↗
+          Request a consultation <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden />
         </Link>
         <a className="line" href="tel:+17144871860">
           (714) 487-1860

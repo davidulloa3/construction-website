@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { Invitation, Story, JournalPhoto } from "@/components/Journal";
 import { Breadcrumbs, businessId } from "@/components/SearchContext";
 import type { Metadata } from "next";
@@ -134,7 +135,7 @@ export default async function BlogPostPage({ params }: Props) {
           {service && (
             <Link className="underline" href={"/services/" + service}>
               Explore {service.replaceAll("-", " ").replace("adu", "ADU")} in
-              Orange County ↗
+              Orange County <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden />
             </Link>
           )}
         </div>

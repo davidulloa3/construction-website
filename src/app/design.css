@@ -310,7 +310,7 @@ html {
 }
 .steps {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .steps button {
   text-align: left;
@@ -452,8 +452,23 @@ html {
 [aria-label="Mobile quick actions"] a:last-child {
   background: #67513d;
 }
-[aria-label="Mobile quick actions"] svg {
-  fill: white;
+.link-arrow {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  vertical-align: -0.18em;
+}
+.steps .short-label {
+  display: none;
+}
+.steps .wide-label {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+}
+.credentials {
+  align-items: baseline;
 }
 @media (max-width: 1023px) {
   :root {
@@ -1123,4 +1138,38 @@ footer a:hover {
 }
 form:has(.preferences [role="note"]) button[type="submit"] {
   display: none;
+}
+
+.home-license {
+  margin-inline: var(--pad);
+  border-top: 1px solid var(--hair);
+  padding-block: 24px 12px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.home-license strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font: 400 clamp(18px, 5vw, 24px) / 1.2 var(--serif);
+  letter-spacing: -0.025em;
+}
+.home-license a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .design .home-consultation {
+    display: flex;
+    width: fit-content;
+    margin: clamp(22px, 5vw, 42px) auto 0;
+    gap: 12px;
+    padding-inline: 16px;
+  }
 }

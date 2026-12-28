@@ -1,3 +1,4 @@
+import { ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { studios } from "@/components/Design";
 import { Invitation } from "@/components/Journal";
 import { projects, projectId } from "@/lib/portfolio";
@@ -111,7 +112,7 @@ export default function LocationsHubPage() {
         <nav className="reading" aria-label="Jump to region">
           {regions.map(({ title, slugs }) => (
             <a href={"#region-" + slugs[0]} key={title}>
-              {title.split(" ")[0]} ↘
+              {title.split(" ")[0]} <ArrowDownRight className="link-arrow" strokeWidth={1.6} aria-hidden />
             </a>
           ))}
         </nav>
@@ -133,7 +134,7 @@ export default function LocationsHubPage() {
                   key={project.title}
                   href={"/projects#" + projectId(project)}
                 >
-                  {project.location} · {project.category} project ↗
+                  {project.location} · {project.category} project <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden />
                 </Link>
               ))}
           </div>
@@ -141,7 +142,7 @@ export default function LocationsHubPage() {
             {slugs.map((slug) => (
               <li key={slug}>
                 <Link prefetch={false} href={"/locations/" + slug}>
-                  {nameBySlug.get(slug)} <span aria-hidden="true">↗</span>
+                  {nameBySlug.get(slug)} <span aria-hidden="true"><ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden /></span>
                 </Link>
               </li>
             ))}

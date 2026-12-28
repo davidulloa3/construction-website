@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { googleProfile } from "./SearchContext";
 const testimonials = [
   {
@@ -38,7 +39,7 @@ export default function Testimonials() {
       <div className="caption">
         <h2>Customer reviews</h2>
         <a className="line" href={googleProfile}>
-          More reviews on Google ↗
+          More reviews on Google <ArrowUpRight className="link-arrow" strokeWidth={1.6} aria-hidden />
         </a>
       </div>
       <div className="reviews">
